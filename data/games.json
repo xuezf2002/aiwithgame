@@ -1,0 +1,58 @@
+[
+  {
+    "id": "signal-snake",
+    "title": "信号贪吃蛇",
+    "subtitle": "SIGNAL SNAKE",
+    "description": "经典玩法，霓虹重制。吃掉信号点让链路变长，别撞上自己，也别撞墙。",
+    "category": "街机",
+    "cover": "assets/covers/signal-snake.jpg",
+    "embed": "games/snake/index.html",
+    "controls": "方向键 / WASD 移动 · 空格暂停 · 手机可滑动屏幕",
+    "difficulty": "轻松",
+    "players": "单人",
+    "tags": ["经典", "反应"],
+    "featured": true
+  },
+  {
+    "id": "tile-2048",
+    "title": "数字矩阵 2048",
+    "subtitle": "TILE MATRIX",
+    "description": "滑动合并相同数字，在 4×4 的矩阵里逼近 2048。简单规则，很难停下。",
+    "category": "益智",
+    "cover": "assets/covers/tile-2048.jpg",
+    "embed": "games/2048/index.html",
+    "controls": "方向键 / WASD 滑动 · 手机直接滑动屏幕",
+    "difficulty": "进阶",
+    "players": "单人",
+    "tags": ["策略", "数字"],
+    "featured": true
+  },
+  {
+    "id": "memory-scan",
+    "title": "记忆扫描",
+    "subtitle": "MEMORY SCAN",
+    "description": "翻开数据卡，记住符号位置，用最少的步数配对所有数据对。",
+    "category": "益智",
+    "cover": "assets/covers/memory-scan.jpg",
+    "embed": "games/memory/index.html",
+    "controls": "点击翻牌 · 找出两张相同符号的数据卡",
+    "difficulty": "轻松",
+    "players": "单人",
+    "tags": ["记忆", "专注"],
+    "featured": true
+  },
+  {
+    "id": "reflex-target",
+    "title": "信号捕捉",
+    "subtitle": "REFLEX TARGET",
+    "description": "30 秒内尽可能多地命中随机出现的信号点。越到后面，目标越小、消失越快。",
+    "category": "街机",
+    "cover": "assets/covers/reflex-target.jpg",
+    "embed": "games/reflex/index.html",
+    "controls": "点击 / 触摸出现的信号点 · 30 秒计时",
+    "difficulty": "刺激",
+    "players": "单人",
+    "tags": ["反应", "手速"],
+    "featured": true
+  }
+]

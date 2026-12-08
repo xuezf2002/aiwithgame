@@ -1,0 +1,22 @@
+{
+  "site_name": "信号实验室",
+  "site_name_en": "SIGNAL LAB",
+  "tagline": "追踪 AI 的每一个信号",
+  "description": "一个关于人工智能的独立观察站：模型、产品、芯片与真实世界的交汇处。附设一间随时可以开玩的街机厅。",
+  "hero_kicker": "AI INTELLIGENCE · EST. 2026",
+  "hero_line_1": "追踪 AI 的",
+  "hero_line_2": "每一个",
+  "hero_emphasis": "信号",
+  "hero_note": "不追逐噪音，只记录那些会改变产品、工作与创造方式的微小偏移。",
+  "stats": [
+    { "value": "06", "label": "本期情报" },
+    { "value": "04", "label": "街机游戏" },
+    { "value": "26", "label": "覆盖信号源" }
+  ],
+  "email": "hello@signallab.ai",
+  "footer_note": "独立运营 · 非日更 · 只写值得留下的信号",
+  "social": [
+    { "label": "GitHub", "url": "https://github.com/" },
+    { "label": "Email", "url": "mailto:hello@signallab.ai" }
+  ]
+}

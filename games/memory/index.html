@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>记忆扫描 · MEMORY SCAN</title>
+    <style>
+      :root {
+        --lime: #c9f24b;
+        --coral: #f4522e;
+        --paper: #f2efe6;
+        --muted: #7e8579;
+        --bg: #050806;
+        --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0; padding: 10px; overflow: hidden;
+        background: radial-gradient(540px 420px at 50% -10%, rgba(201, 242, 75, 0.08), transparent 65%), var(--bg);
+        color: var(--paper); font-family: var(--mono);
+        display: grid; place-items: center;
+      }
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.16;
+        background-image: linear-gradient(rgba(201,242,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(201,242,75,.07) 1px, transparent 1px);
+        background-size: 32px 32px;
+        -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 85%);
+        mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 85%);
+      }
+      .cabinet { position: relative; z-index: 1; width: min(100%, 620px); height: 100%; display: flex; flex-direction: column; gap: 8px; }
+      .hud { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 2px 2px 0; }
+      .brand { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 0.2em; color: var(--lime); }
+      .brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: blink 1.6s steps(1, end) infinite; }
+      .scores { display: flex; gap: 18px; text-align: right; font-size: 8px; letter-spacing: 0.14em; color: var(--muted); }
+      .scores b { display: block; margin-top: 3px; color: var(--paper); font-size: 18px; line-height: 1; font-weight: 600; }
+      .stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+      .stage-inner { position: relative; width: min(100%, calc(100dvh - 104px)); aspect-ratio: 1; }
+      .board {
+        display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+        gap: 8px; width: 100%; height: 100%; padding: 8px;
+        background: #0c120c; border: 1px solid rgba(201, 242, 75, 0.4);
+        box-shadow: 0 0 46px rgba(201, 242, 75, 0.08);
+      }
+      .card {
+        position: relative; padding: 0; border: 0; background: transparent;
+        perspective: 700px; cursor: pointer; min-width: 0; min-height: 0;
+      }
+      .card-inner {
+        position: absolute; inset: 0; transform-style: preserve-3d;
+        transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
+      .card-face {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        -webkit-backface-visibility: hidden; backface-visibility: hidden;
+        border: 1px solid rgba(201, 242, 75, 0.22);
+      }
+      .card-face.back {
+        background: #121a12; color: var(--lime); font-size: clamp(0.6rem, 2.2vw, 0.75rem);
+        letter-spacing: 0.12em;
+      }
+      .card-face.back::before {
+        content: ""; position: absolute; inset: 7px; border: 1px dashed rgba(201, 242, 75, 0.18);
+      }
+      .card-face.front {
+        transform: rotateY(180deg); background: var(--lime); color: #08110a;
+        font-size: clamp(1.25rem, 5vw, 2rem); font-weight: 700;
+      }
+      .card:hover .card-face.back { border-color: var(--lime); }
+      .card.matched { cursor: default; }
+      .card.matched .card-face.front { background: var(--paper); opacity: 0.72; }
+      .overlay {
+        position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 10px; padding: 22px; text-align: center;
+        background: rgba(4, 7, 5, 0.88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      }
+      .overlay[hidden] { display: none; }
+      .ov-kicker { font-size: 9px; letter-spacing: 0.28em; color: var(--lime); }
+      .overlay h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 2rem); letter-spacing: 0.04em; font-weight: 600; }
+      .overlay p { margin: 0; max-width: 34ch; color: var(--muted); font-size: 11px; line-height: 1.8; }
+      .overlay button {
+        margin-top: 8px; padding: 12px 22px; border: 0; background: var(--lime); color: #08110a;
+        font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+      }
+      .overlay button:hover { background: var(--paper); transform: translateY(-2px); }
+      .hint { font-size: 8px; letter-spacing: 0.12em; color: rgba(242, 239, 230, 0.35); }
+      .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 2px 2px 0; border-top: 1px dashed rgba(242, 239, 230, 0.14); font-size: 8px; letter-spacing: 0.14em; color: var(--muted); }
+      .foot .live { color: var(--lime); }
+      .restart {
+        border: 1px solid rgba(242, 239, 230, 0.2); background: transparent; color: var(--muted);
+        padding: 5px 8px; font-family: inherit; font-size: 8px; letter-spacing: 0.1em; cursor: pointer;
+      }
+      .restart:hover { border-color: var(--lime); color: var(--lime); }
+      @keyframes blink { 50% { opacity: 0.2; } }
+      @media (max-width: 460px) { .scores b { font-size: 15px; } .stage-inner { width: min(100%, calc(100dvh - 96px)); } .board { gap: 6px; padding: 6px; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="cabinet">
+      <header class="hud">
+        <div class="brand"><i></i>MEMORY SCAN</div>
+        <div class="scores">
+          <div>MOVES<b id="moves">0</b></div>
+          <div>TIME<b id="time">00:00</b></div>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="stage-inner">
+          <div class="board" id="board" aria-label="记忆翻牌游戏区域"></div>
+          <div class="overlay" id="overlay">
+            <div class="ov-kicker" id="ovKicker">MEMORY SCAN</div>
+            <h1 id="ovTitle">记忆扫描</h1>
+            <p id="ovText">翻开两张数据卡，找出相同的符号。用最少的步数完成扫描。</p>
+            <button type="button" id="ovBtn">开始游戏</button>
+            <div class="hint">点击翻牌 · 8 组数据对</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>P1 · 最佳步数 <span id="best" style="color: var(--lime)">—</span></span>
+        <button class="restart" type="button" id="restart">重新洗牌</button>
+        <span class="live" id="status">READY</span>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const SYMBOLS = ['Σ', 'Δ', 'θ', 'λ', 'π', 'Ω', 'μ', '∞'];
+        const STORAGE_KEY = 'signal-memory-best';
+        const boardEl = document.getElementById('board');
+        const movesEl = document.getElementById('moves');
+        const timeEl = document.getElementById('time');
+        const bestEl = document.getElementById('best');
+        const statusEl = document.getElementById('status');
+        const overlay = document.getElementById('overlay');
+        const ovKicker = document.getElementById('ovKicker');
+        const ovTitle = document.getElementById('ovTitle');
+        const ovText = document.getElementById('ovText');
+        const ovBtn = document.getElementById('ovBtn');
+        const restartBtn = document.getElementById('restart');
+
+        let deck = [];
+        let flipped = [];
+        let matched = new Set();
+        let moves = 0;
+        let seconds = 0;
+        let running = false;
+        let lock = false;
+        let timer = null;
+        let resolveTimer = null;
+        let mode = 'start';
+        let best = localStorage.getItem(STORAGE_KEY);
+
+        bestEl.textContent = best ? `${best} 步` : '—';
+
+        function setStatus(text) {
+          statusEl.textContent = text;
+        }
+
+        function showOverlay(kicker, title, text, button, nextMode) {
+          ovKicker.textContent = kicker;
+          ovTitle.textContent = title;
+          ovText.textContent = text;
+          ovBtn.textContent = button;
+          mode = nextMode;
+          overlay.hidden = false;
+        }
+
+        function hideOverlay() {
+          overlay.hidden = true;
+        }
+
+        function formatTime(total) {
+          const minutes = String(Math.floor(total / 60)).padStart(2, '0');
+          const rest = String(total % 60).padStart(2, '0');
+          return `${minutes}:${rest}`;
+        }
+
+        function shuffle(values) {
+          const list = [...values];
+          for (let i = list.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [list[i], list[j]] = [list[j], list[i]];
+          }
+          return list;
+        }
+
+        function stopTimer() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        function startTimer() {
+          if (timer) return;
+          timer = setInterval(() => {
+            if (!running) return;
+            seconds += 1;
+            timeEl.textContent = formatTime(seconds);
+          }, 1000);
+        }
+
+        function renderBoard() {
+          boardEl.innerHTML = deck
+            .map(
+              (symbol, index) => `
+              <button class="card" type="button" data-index="${index}" aria-label="数据卡 ${index + 1}">
+                <span class="card-inner">
+                  <span class="card-face back">SL</span>
+                  <span class="card-face front">${symbol}</span>
+                </span>
+              </button>`,
+            )
+            .join('');
+        }
+
+        function resetGame() {
+          deck = shuffle([...SYMBOLS, ...SYMBOLS]);
+          flipped = [];
+          matched = new Set();
+          moves = 0;
+          seconds = 0;
+          lock = false;
+          running = true;
+          movesEl.textContent = '0';
+          timeEl.textContent = '00:00';
+          if (resolveTimer) {
+            clearTimeout(resolveTimer);
+            resolveTimer = null;
+          }
+          stopTimer();
+          startTimer();
+          renderBoard();
+          setStatus('PLAYING');
+        }
+
+        function startGame() {
+          hideOverlay();
+          resetGame();
+        }
+
+        function updateBest() {
+          const current = Number(best || Infinity);
+          if (moves < current) {
+            best = String(moves);
+            localStorage.setItem(STORAGE_KEY, best);
+            bestEl.textContent = `${best} 步`;
+          }
+        }
+
+        function checkComplete() {
+          if (matched.size !== deck.length) return;
+          running = false;
+          stopTimer();
+          updateBest();
+          setStatus('CLEARED');
+          showOverlay(
+            'SCAN COMPLETE',
+            '扫描完成',
+            `用 ${moves} 步、${formatTime(seconds)} 找到了全部 8 组数据。再来一局试试更少步数。`,
+            '再来一局',
+            'over'
+          );
+        }
+
+        boardEl.addEventListener('click', (event) => {
+          const card = event.target.closest('.card');
+          if (!card || !running || lock) return;
+
+          const index = Number(card.dataset.index);
+          if (matched.has(index) || flipped.includes(index)) return;
+
+          card.classList.add('flipped');
+          flipped.push(index);
+
+          if (flipped.length < 2) return;
+
+          moves += 1;
+          movesEl.textContent = moves;
+          lock = true;
+
+          const [first, second] = flipped;
+          if (deck[first] === deck[second]) {
+            resolveTimer = window.setTimeout(() => {
+              resolveTimer = null;
+              matched.add(first);
+              matched.add(second);
+              boardEl.querySelectorAll('.card').forEach((node) => {
+                const nodeIndex = Number(node.dataset.index);
+                if (matched.has(nodeIndex)) {
+                  node.classList.add('matched');
+                  node.classList.remove('flipped');
+                }
+              });
+              flipped = [];
+              lock = false;
+              checkComplete();
+            }, 380);
+          } else {
+            resolveTimer = window.setTimeout(() => {
+              resolveTimer = null;
+              boardEl.querySelectorAll('.card').forEach((node) => {
+                if (flipped.includes(Number(node.dataset.index))) node.classList.remove('flipped');
+              });
+              flipped = [];
+              lock = false;
+            }, 760);
+          }
+        });
+
+        ovBtn.addEventListener('click', startGame);
+
+        restartBtn.addEventListener('click', () => {
+          hideOverlay();
+          resetGame();
+        });
+
+        resetGame();
+        running = false;
+        stopTimer();
+        setStatus('READY');
+        showOverlay(
+          'MEMORY SCAN',
+          '记忆扫描',
+          '翻开两张数据卡，找出相同的符号。用最少的步数完成扫描。',
+          '开始游戏',
+          'start'
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>信号实验室 SIGNAL LAB — 追踪 AI 的每一个信号</title>
+    <meta
+      name="description"
+      content="一个关于人工智能的独立观察站：模型、产品、芯片与真实世界的交汇处。附设一间随时可以开玩的街机厅。"
+    />
+    <meta name="theme-color" content="#f3f0e7" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <div class="ticker" aria-hidden="true">
+      <span class="ticker-label"><i></i>LIVE</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" data-ticker>
+          <span class="ticker-item">正在接收信号<span class="ticker-sep">/</span></span>
+        </div>
+      </div>
+      <span class="ticker-clock" data-clock>--:--:--</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="信号实验室首页">
+        <span class="brand-mark" aria-hidden="true">SL</span>
+        <span class="brand-text">
+          <strong>信号实验室</strong>
+          <em>SIGNAL LAB</em>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" data-nav aria-label="主导航">
+        <a href="index.html" class="is-active"><span>01</span>情报</a>
+        <a href="games.html"><span>02</span>街机厅</a>
+        <a href="admin/" class="nav-admin"><span>03</span>后台</a>
+      </nav>
+      <a class="admin-link" href="admin/">后台 / ADMIN <span>↗</span></a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="打开菜单"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <svg class="radar" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="60"></circle>
+          <circle cx="300" cy="300" r="120"></circle>
+          <circle cx="300" cy="300" r="180"></circle>
+          <circle cx="300" cy="300" r="240"></circle>
+          <line x1="60" y1="300" x2="540" y2="300"></line>
+          <line x1="300" y1="60" x2="300" y2="540"></line>
+          <g class="sweep">
+            <line x1="300" y1="300" x2="300" y2="60"></line>
+            <path d="M300 300 L300 60 A240 240 0 0 1 507.8 180 Z" fill="rgba(244,82,46,.08)" stroke="none"></path>
+          </g>
+          <circle class="blip" cx="420" cy="210" r="4"></circle>
+          <circle class="blip" cx="190" cy="380" r="3"></circle>
+          <circle class="blip" cx="350" cy="430" r="2.5"></circle>
+        </svg>
+
+        <div class="hero-grid">
+          <div data-reveal>
+            <div class="kicker"><span data-site="hero_kicker">AI INTELLIGENCE · EST. 2026</span></div>
+            <h1 id="hero-title">
+              <span class="line" data-site="hero_line_1">追踪 AI 的</span>
+              <span class="line line-accent"
+                ><span data-site="hero_line_2">每一个</span><em data-site="hero_emphasis">信号</em></span
+              >
+            </h1>
+            <p class="hero-note" data-site="hero_note">
+              不追逐噪音，只记录那些会改变产品、工作与创造方式的微小偏移。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#feed">阅读本期情报 <span class="arrow">↓</span></a>
+              <a class="btn" href="games.html">进入街机厅 <span class="arrow">→</span></a>
+            </div>
+            <div class="hero-stats" data-stats>
+              <div class="hero-stat">
+                <div class="value">06</div>
+                <div class="label">本期情报</div>
+              </div>
+              <div class="hero-stat">
+                <div class="value">04</div>
+                <div class="label">街机游戏</div>
+              </div>
+              <div class="hero-stat">
+                <div class="value">26</div>
+                <div class="label">覆盖信号源</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="signal-panel" data-reveal aria-label="最新信号">
+            <div class="signal-top">
+              <span class="rec">NOW SCANNING</span>
+              <span data-signal-date>——</span>
+            </div>
+            <div class="signal-number" data-signal-number>01</div>
+            <div class="signal-label">LATEST INTELLIGENCE</div>
+            <a class="signal-title" data-signal-title href="#feed">正在加载最新情报…</a>
+            <div class="signal-list" data-signal-list></div>
+            <a class="signal-more" href="#feed">全部信号 <span aria-hidden="true">↘</span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="feed" aria-labelledby="feed-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="eyebrow">INTELLIGENCE FEED</div>
+              <h2 class="section-title" id="feed-title"><span class="idx">01</span>最新情报</h2>
+            </div>
+            <p class="section-aside">
+              从模型能力到真实产品，我们只保留那些值得反复阅读的片段。按分类筛选，或直接从头读起。
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips" data-filters>
+              <button class="chip is-active" type="button">全部</button>
+            </div>
+            <div class="chip-count" data-count><b>06</b> / 06 SIGNALS</div>
+          </div>
+
+          <div class="story-grid" data-feed>
+            <div class="skeleton" data-reveal></div>
+            <div class="skeleton" data-reveal></div>
+          </div>
+
+          <div class="state" data-empty hidden style="margin-top: 24px">
+            <strong>这里还没有信号</strong>
+            <p>换个分类试试，或者稍后回来看看。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SIGNAL <i class="star">✦</i> MODEL <i class="star">✦</i> AGENT <i class="star">✦</i> PLAY <i class="star">✦</i></span>
+          <span>SIGNAL <i class="star">✦</i> MODEL <i class="star">✦</i> AGENT <i class="star">✦</i> PLAY <i class="star">✦</i></span>
+          <span>SIGNAL <i class="star">✦</i> MODEL <i class="star">✦</i> AGENT <i class="star">✦</i> PLAY <i class="star">✦</i></span>
+          <span>SIGNAL <i class="star">✦</i> MODEL <i class="star">✦</i> AGENT <i class="star">✦</i> PLAY <i class="star">✦</i></span>
+        </div>
+      </div>
+
+      <section class="arcade-band" aria-labelledby="arcade-title">
+        <div class="arcade-giant" aria-hidden="true">PLAY</div>
+        <div class="arcade-inner">
+          <div class="arcade-head" data-reveal>
+            <div>
+              <div class="eyebrow">SIGNAL ARCADE / 24H OPEN</div>
+              <h2 id="arcade-title">读累了？<em>玩一把。</em></h2>
+            </div>
+            <a class="btn btn-lime" href="games.html">全部游戏 <span class="arrow">→</span></a>
+          </div>
+
+          <div class="arcade-grid" data-arcade-grid>
+            <div class="skeleton" data-reveal></div>
+            <div class="skeleton" data-reveal></div>
+            <div class="skeleton" data-reveal></div>
+          </div>
+
+          <div class="arcade-cta">
+            <p><span data-game-count>04</span> 款游戏 · 无需下载 · 点开即玩</p>
+            <a class="btn btn-lime" href="games.html">INSERT COIN <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="信号实验室首页">
+              <span class="brand-mark" aria-hidden="true">SL</span>
+              <span class="brand-text">
+                <strong>信号实验室</strong>
+                <em>SIGNAL LAB</em>
+              </span>
+            </a>
+            <p data-site="footer_note">独立运营 · 非日更 · 只写值得留下的信号</p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <a href="index.html">情报</a>
+            <a href="games.html">街机厅</a>
+            <a href="admin/">内容后台</a>
+          </div>
+          <div class="footer-col">
+            <h3>Connect</h3>
+            <div data-social>
+              <a href="mailto:hello@signallab.ai">Email ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">SIGNAL LAB</div>
+        <div class="footer-meta">
+          <span>© <span data-year>2026</span> SIGNAL LAB</span>
+          <span>BUILT WITH SVELTIA CMS</span>
+          <span>SHANGHAI / CN</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>情报 | 信号实验室</title>
+    <meta name="description" content="信号实验室 AI 情报文章。" />
+    <meta name="theme-color" content="#f3f0e7" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="reading-progress" data-progress></div>
+
+    <div class="ticker" aria-hidden="true">
+      <span class="ticker-label"><i></i>LIVE</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" data-ticker>
+          <span class="ticker-item">正在接收信号<span class="ticker-sep">/</span></span>
+        </div>
+      </div>
+      <span class="ticker-clock" data-clock>--:--:--</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="信号实验室首页">
+        <span class="brand-mark" aria-hidden="true">SL</span>
+        <span class="brand-text">
+          <strong>信号实验室</strong>
+          <em>SIGNAL LAB</em>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" data-nav aria-label="主导航">
+        <a href="index.html" class="is-active"><span>01</span>情报</a>
+        <a href="games.html"><span>02</span>街机厅</a>
+        <a href="admin/" class="nav-admin"><span>03</span>后台</a>
+      </nav>
+      <a class="admin-link" href="admin/">后台 / ADMIN <span>↗</span></a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="打开菜单"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="main" class="article-wrap">
+      <div data-article-content>
+        <header class="article-head">
+          <a class="back-link" href="index.html#feed">← 返回情报列表</a>
+          <div class="meta">
+            <span class="cat" data-article-category>情报</span>
+            <span class="dot"></span>
+            <time data-article-date>——</time>
+            <span class="dot"></span>
+            <span data-article-author>信号实验室</span>
+            <span class="dot"></span>
+            <span data-article-read></span>
+          </div>
+          <h1 class="article-title" data-article-title>正在加载…</h1>
+          <p class="article-lede" data-article-excerpt></p>
+        </header>
+
+        <figure class="article-cover" data-article-cover>
+          <div class="article-cover-inner" data-article-cover-inner data-fallback="SIGNAL COVER"></div>
+        </figure>
+
+        <div class="article-body">
+          <div class="prose" data-prose></div>
+
+          <div class="article-footer">
+            <div class="article-tags" data-article-tags></div>
+            <button class="copy-link" type="button" data-copy-link>复制文章链接</button>
+          </div>
+
+          <div class="author-box">
+            <div class="author-avatar" data-author-avatar>信</div>
+            <div>
+              <div class="name" data-author-name>信号实验室</div>
+              <div class="role">CONTRIBUTOR / SIGNAL LAB</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="article-related" data-related-block aria-labelledby="related-articles-title">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">KEEP READING</div>
+              <h2 class="section-title" id="related-articles-title"><span class="idx">02</span>继续阅读</h2>
+            </div>
+            <a class="btn" href="index.html#feed">全部情报 <span class="arrow">→</span></a>
+          </div>
+          <div class="story-grid" data-related-grid></div>
+        </section>
+      </div>
+
+      <div class="page-error" data-article-error hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="信号实验室首页">
+              <span class="brand-mark" aria-hidden="true">SL</span>
+              <span class="brand-text">
+                <strong>信号实验室</strong>
+                <em>SIGNAL LAB</em>
+              </span>
+            </a>
+            <p>独立运营 · 非日更 · 只写值得留下的信号</p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <a href="index.html">情报</a>
+            <a href="games.html">街机厅</a>
+            <a href="admin/">内容后台</a>
+          </div>
+          <div class="footer-col">
+            <h3>Connect</h3>
+            <a href="mailto:hello@signallab.ai">Email ↗</a>
+          </div>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">SIGNAL LAB</div>
+        <div class="footer-meta">
+          <span>© <span data-year>2026</span> SIGNAL LAB</span>
+          <span>BUILT WITH SVELTIA CMS</span>
+          <span>SHANGHAI / CN</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/article.js"></script>
+  </body>
+</html>

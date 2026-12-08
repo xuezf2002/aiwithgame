@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>街机厅 PLAY ZONE | 信号实验室</title>
+    <meta
+      name="description"
+      content="信号实验室街机厅：四款可以直接在浏览器里玩的小游戏，无需下载，点开即玩。"
+    />
+    <meta name="theme-color" content="#0b0d0c" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="theme-arcade">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <div class="ticker" aria-hidden="true">
+      <span class="ticker-label"><i></i>ARCADE</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" data-ticker>
+          <span class="ticker-item">街机厅已开放 · 随时开玩<span class="ticker-sep">/</span></span>
+        </div>
+      </div>
+      <span class="ticker-clock" data-clock>--:--:--</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="信号实验室首页">
+        <span class="brand-mark" aria-hidden="true">SL</span>
+        <span class="brand-text">
+          <strong>信号实验室</strong>
+          <em>SIGNAL LAB</em>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" data-nav aria-label="主导航">
+        <a href="index.html"><span>01</span>情报</a>
+        <a href="games.html" class="is-active"><span>02</span>街机厅</a>
+        <a href="admin/" class="nav-admin"><span>03</span>后台</a>
+      </nav>
+      <a class="admin-link" href="admin/">后台 / ADMIN <span>↗</span></a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="打开菜单"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="arcade-hero" aria-labelledby="arcade-page-title">
+        <div class="arcade-hero-inner">
+          <div data-reveal>
+            <div class="eyebrow">SIGNAL ARCADE · INSERT COIN</div>
+            <h1 class="arcade-title" id="arcade-page-title">
+              <span class="outline">Play</span>
+              <span class="fill">Zone</span>
+            </h1>
+            <p class="arcade-desc">
+              四款为信号实验室定制的小游戏。无需注册、无需下载，键盘、鼠标或触屏都能直接开玩。读累了，就来这里清空一下缓存。
+            </p>
+          </div>
+          <aside class="arcade-side" data-reveal>
+            <div class="row"><span>游戏总数 / GAMES</span><b data-total-games>04</b></div>
+            <div class="row"><span>类型 / CATEGORIES</span><b data-total-categories>02</b></div>
+            <div class="row"><span>状态 / STATUS</span><b>OPEN</b></div>
+            <div class="row"><span>入口 / ENTRY</span><b>FREE</b></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="game-list-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="eyebrow">SELECT YOUR GAME</div>
+              <h2 class="section-title" id="game-list-title"><span class="idx">02</span>选择一台机器</h2>
+            </div>
+            <p class="section-aside">所有游戏都运行在浏览器中，成绩保存在你的本机。点击卡片即可开始。</p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-chips" data-filters>
+              <button class="chip is-active" type="button">全部</button>
+            </div>
+            <div class="chip-count" data-count><b>04</b> / 04 GAMES</div>
+          </div>
+
+          <div class="game-grid" data-game-grid>
+            <div class="skeleton" data-reveal></div>
+            <div class="skeleton" data-reveal></div>
+            <div class="skeleton" data-reveal></div>
+          </div>
+
+          <div class="state" data-empty hidden style="margin-top: 24px">
+            <strong>没有匹配的游戏</strong>
+            <p>换个分类看看，或者返回全部游戏。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="信号实验室首页">
+              <span class="brand-mark" aria-hidden="true">SL</span>
+              <span class="brand-text">
+                <strong>信号实验室</strong>
+                <em>SIGNAL LAB</em>
+              </span>
+            </a>
+            <p>街机厅 24 小时开放 · 灵感来自那些被 AI 占据的深夜</p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <a href="index.html">情报</a>
+            <a href="games.html">街机厅</a>
+            <a href="admin/">内容后台</a>
+          </div>
+          <div class="footer-col">
+            <h3>Connect</h3>
+            <a href="mailto:hello@signallab.ai">Email ↗</a>
+          </div>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">PLAY ZONE</div>
+        <div class="footer-meta">
+          <span>© <span data-year>2026</span> SIGNAL LAB</span>
+          <span>BUILT WITH SVELTIA CMS</span>
+          <span>INSERT COIN TO CONTINUE</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/games.js"></script>
+  </body>
+</html>
