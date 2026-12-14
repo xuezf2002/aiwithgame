@@ -393,6 +393,25 @@ ol {
   transform: rotate(45deg);
 }
 
+.brand-mark--logo {
+  width: 56px;
+  height: 38px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.brand-mark--logo::after {
+  display: none;
+}
+
+.brand-mark--logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -2612,6 +2631,11 @@ html:not(:lang(zh)) .arcade-head h2 > span {
 
   .brand-text em {
     display: none;
+  }
+
+  .brand-mark--logo {
+    width: 46px;
+    height: 34px;
   }
 
   .hero-note {

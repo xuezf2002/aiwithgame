@@ -86,7 +86,7 @@ function renderGame() {
   const game = state.game;
   if (!game) return;
 
-  document.title = `${pick(game.title)} — SIGNAL LAB ARCADE`;
+  document.title = `${pick(game.title)} — AIWITHGAME ARCADE`;
 
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute('content', pick(game.description) || '');
@@ -130,7 +130,7 @@ function setupPlayer(game) {
   if (iframe) {
     iframe.addEventListener('load', () => frame?.classList.add('is-loaded'));
     iframe.src = embed;
-    iframe.title = `${pick(game.title)} · SIGNAL LAB`;
+    iframe.title = `${pick(game.title)} · AIWITHGAME`;
   }
   if (newWindow) {
     newWindow.href = embed;

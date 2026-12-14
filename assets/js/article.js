@@ -135,7 +135,7 @@ async function renderArticle() {
   const excerpt = pick(article.excerpt);
   const author = article.author || t('article.defaultAuthor');
 
-  document.title = `${title} — SIGNAL LAB`;
+  document.title = `${title} — AIWITHGAME`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta && excerpt) meta.setAttribute('content', excerpt);
 

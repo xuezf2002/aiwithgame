@@ -1,15 +1,15 @@
 {
   "site_name": {
-    "zh-Hans": "信号实验室",
-    "zh-Hant": "訊號實驗室",
-    "en": "Signal Lab",
-    "ja": "シグナル・ラボ",
-    "ko": "시그널 랩",
-    "es": "Signal Lab",
-    "fr": "Signal Lab",
-    "de": "Signal Lab"
+    "zh-Hans": "aiwithgame",
+    "zh-Hant": "aiwithgame",
+    "en": "aiwithgame",
+    "ja": "aiwithgame",
+    "ko": "aiwithgame",
+    "es": "aiwithgame",
+    "fr": "aiwithgame",
+    "de": "aiwithgame"
   },
-  "site_name_en": "SIGNAL LAB",
+  "site_name_en": "AIWITHGAME",
   "tagline": {
     "zh-Hans": "追踪 AI 的每一个信号",
     "zh-Hant": "追蹤 AI 的每一個訊號",
