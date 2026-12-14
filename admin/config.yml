@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 #
-# 仓库：xuezf2002/aiwithgame（GitHub Pages）
-# 站点：https://xuezf2002.github.io/aiwithgame/
-# 后台：https://xuezf2002.github.io/aiwithgame/admin/
+# 仓库：xuezf2002/aiwithgame（GitHub Pages + 自定义域名）
+# 站点：https://www.aiwithgame.com/
+# 后台：https://www.aiwithgame.com/admin/
 #
 # 文章与游戏都存放在单个 JSON 文件的 items 列表里，
 # 这样新旧两版 Sveltia（含旧浏览器兼容包）都能正常编辑。
-# 若绑定自定义域名，把 public_folder 改成 /assets/uploads
 
 backend:
   name: github
@@ -20,7 +19,7 @@ backend:
     deleteMedia: '媒体：删除 {{path}}'
 
 media_folder: assets/uploads
-public_folder: /aiwithgame/assets/uploads
+public_folder: /assets/uploads
 publish_mode: simple
 
 collections:
