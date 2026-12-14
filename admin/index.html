@@ -17,6 +17,17 @@
         font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
         line-height: 1.7;
       }
+      .cms-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: auto;
+        padding: 24px;
+        background: rgba(21, 23, 19, 0.55);
+      }
+      .cms-overlay .cms-panel {
+        margin: 6vh auto;
+      }
       .cms-panel h1 {
         margin: 0 0 6px;
         font-size: 22px;
@@ -72,43 +83,75 @@
         font-size: 13px;
         color: #5b5f58;
       }
+      .cms-panel .ghost {
+        margin: 10px 0 0;
+        background: none;
+        border: 1px solid rgba(21, 23, 19, 0.35);
+        color: #151713;
+        font-weight: 500;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
       .cms-panel a {
         color: #e04f2c;
+      }
+      .cms-fab {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9998;
+        padding: 10px 16px;
+        font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #f3f0e7;
+        background: #151713;
+        border: 1px solid #c9f24b;
+        border-radius: 999px;
+        cursor: pointer;
       }
     </style>
   </head>
   <body>
-    <div id="cms-token" class="cms-panel" hidden>
-      <h1>内容后台登录</h1>
-      <p class="sub">当前浏览器为旧版内核，已自动使用兼容模式</p>
-      <p>粘贴一个 GitHub 令牌（Personal Access Token）即可进入后台。</p>
-      <label for="token-input">GitHub 访问令牌</label>
-      <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_... 或 github_pat_..." />
-      <button id="token-submit" type="button">登录后台</button>
-      <div class="msg" id="token-msg"></div>
-      <div class="hint">
-        还没有令牌？
-        <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=AIWithGame%20CMS" target="_blank" rel="noopener">点这里生成</a>
-        ，勾选 <strong>repo</strong> 权限（细粒度令牌则给 aiwithgame 仓库 Contents 读写）。
-        令牌只保存在本机浏览器中。
+    <div id="cms-token-overlay" class="cms-overlay" hidden>
+      <div class="cms-panel">
+        <h1>内容后台登录</h1>
+        <p class="sub">当前浏览器为旧版内核，使用 GitHub 令牌登录</p>
+        <p>粘贴一个 GitHub 令牌（Personal Access Token）即可进入后台。</p>
+        <label for="token-input">GitHub 访问令牌</label>
+        <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_... 或 github_pat_..." />
+        <button id="token-submit" type="button">登录后台</button>
+        <div class="msg" id="token-msg"></div>
+        <div class="hint">
+          还没有令牌？
+          <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=AIWithGame%20CMS" target="_blank" rel="noopener">点这里生成</a>
+          ，勾选 <strong>repo</strong> 权限（细粒度令牌则给 aiwithgame 仓库 Contents 读写）。
+          令牌只保存在本机浏览器中。
+          <br />
+          <button id="token-forget" class="ghost" type="button">清除已保存登录</button>
+        </div>
       </div>
     </div>
 
-    <div id="cms-fallback" class="cms-panel" hidden>
-      <h1>浏览器版本过低，后台无法加载</h1>
-      <p>内容后台需要 <strong>Chrome 90+ / Edge 90+</strong> 的浏览器内核，当前浏览器缺少页面渲染所需的基础能力。</p>
-      <p>升级浏览器（或使用 Windows 自带的 Edge）后刷新本页即可，网站前台浏览不受影响。</p>
-      <p>
-        <a href="https://www.google.cn/chrome/" target="_blank" rel="noopener">下载 Chrome</a>
-        ·
-        <a href="https://www.microsoft.com/edge" target="_blank" rel="noopener">下载 Edge</a>
-      </p>
+    <button id="token-fab" class="cms-fab" type="button" hidden>令牌登录 / 换号</button>
+
+    <div id="cms-fallback" class="cms-overlay" hidden>
+      <div class="cms-panel">
+        <h1>浏览器版本过低，后台无法加载</h1>
+        <p>内容后台需要 <strong>Chrome 90+ / Edge 90+</strong> 的浏览器内核，当前浏览器缺少页面渲染所需的基础能力。</p>
+        <p>升级浏览器（或使用 Windows 自带的 Edge）后刷新本页即可，网站前台浏览不受影响。</p>
+        <p>
+          <a href="https://www.google.cn/chrome/" target="_blank" rel="noopener">下载 Chrome</a>
+          ·
+          <a href="https://www.microsoft.com/edge" target="_blank" rel="noopener">下载 Edge</a>
+        </p>
+      </div>
     </div>
 
     <script>
       var STORAGE_KEY = 'sveltia-cms.user';
 
-      // ?reset=1 可清除已保存的登录状态，方便换账号或令牌失效时重新登录
+      // ?reset=1 清除已保存的登录状态
       if (/[?&]reset=1/.test(window.location.search)) {
         try {
           localStorage.removeItem(STORAGE_KEY);
@@ -133,7 +176,65 @@
         }
       }
 
-      // 新版内核支持正则 v 标志，可直接使用最新版 CMS（自带令牌登录）
+      var overlay = document.getElementById('cms-token-overlay');
+      var fab = document.getElementById('token-fab');
+      var input = document.getElementById('token-input');
+      var submit = document.getElementById('token-submit');
+      var msg = document.getElementById('token-msg');
+      var forget = document.getElementById('token-forget');
+
+      function showTokenForm() {
+        overlay.hidden = false;
+        msg.textContent = '';
+        input.focus();
+      }
+
+      fab.addEventListener('click', showTokenForm);
+
+      forget.addEventListener('click', function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {}
+        window.location.replace(window.location.pathname);
+      });
+
+      submit.addEventListener('click', function () {
+        var token = input.value.trim();
+        if (!token) {
+          msg.textContent = '请先粘贴令牌';
+          return;
+        }
+        if (token.length < 20) {
+          msg.textContent = '令牌长度不对，请确认是否完整复制';
+          return;
+        }
+
+        submit.disabled = true;
+        msg.textContent = '正在校验令牌…';
+
+        fetch('https://api.github.com/repos/xuezf2002/aiwithgame', {
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github+json',
+          },
+        })
+          .then(function (response) {
+            if (response.status === 401) throw new Error('令牌无效或已过期');
+            if (response.status === 404) throw new Error('令牌没有 aiwithgame 仓库权限');
+            if (!response.ok) throw new Error('GitHub 返回 ' + response.status);
+            return response.json();
+          })
+          .then(function () {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ backendName: 'github', token: token }));
+            window.location.replace(window.location.pathname);
+          })
+          .catch(function (error) {
+            submit.disabled = false;
+            msg.textContent = '登录失败：' + error.message;
+          });
+      });
+
+      // 新版内核支持正则 v 标志，直接用最新版 CMS（内置令牌登录）
       var supportsModern = true;
       try {
         new RegExp('(?<x>a)\\k<x>', 'v');
@@ -146,13 +247,13 @@
         typeof Array.prototype.flat === 'function' &&
         typeof structuredClone === 'function';
 
-      // ?legacy=1 可手动强制兼容模式，便于排查
       var forceLegacy = /[?&]legacy=1/.test(window.location.search);
 
       if (supportsModern && !forceLegacy) {
         loadScript('../assets/vendor/sveltia-cms.js');
       } else if (supportsLegacy) {
-        // 旧版内核：兼容版没有令牌登录界面，这里用它读取的 localStorage 结构手动写入
+        // 兼容版没有令牌登录界面：右下角常驻按钮随时可重新输入令牌
+        fab.hidden = false;
         if (getStoredToken()) {
           loadScript('../assets/vendor/sveltia-cms-legacy.js');
         } else {
@@ -160,52 +261,6 @@
         }
       } else {
         document.getElementById('cms-fallback').hidden = false;
-      }
-
-      function showTokenForm() {
-        var panel = document.getElementById('cms-token');
-        var input = document.getElementById('token-input');
-        var button = document.getElementById('token-submit');
-        var msg = document.getElementById('token-msg');
-
-        panel.hidden = false;
-        input.focus();
-
-        button.addEventListener('click', function () {
-          var token = input.value.trim();
-          if (!token) {
-            msg.textContent = '请先粘贴令牌';
-            return;
-          }
-          if (token.length < 20) {
-            msg.textContent = '令牌长度不对，请确认是否完整复制';
-            return;
-          }
-
-          button.disabled = true;
-          msg.textContent = '正在校验令牌…';
-
-          fetch('https://api.github.com/repos/xuezf2002/aiwithgame', {
-            headers: {
-              Authorization: 'Bearer ' + token,
-              Accept: 'application/vnd.github+json',
-            },
-          })
-            .then(function (response) {
-              if (response.status === 401) throw new Error('令牌无效或已过期');
-              if (response.status === 404) throw new Error('令牌没有 aiwithgame 仓库权限');
-              if (!response.ok) throw new Error('GitHub 返回 ' + response.status);
-              return response.json();
-            })
-            .then(function () {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify({ backendName: 'github', token: token }));
-              location.reload();
-            })
-            .catch(function (error) {
-              button.disabled = false;
-              msg.textContent = '登录失败：' + error.message;
-            });
-        });
       }
     </script>
   </body>
