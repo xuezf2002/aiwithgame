@@ -6,8 +6,60 @@
     <meta name="robots" content="noindex" />
     <title>内容后台 · 信号实验室</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      .cms-fallback {
+        max-width: 620px;
+        margin: 12vh auto;
+        padding: 32px 28px;
+        background: #f3f0e7;
+        color: #151713;
+        border: 1px solid #151713;
+        font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        line-height: 1.7;
+      }
+      .cms-fallback h1 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+      .cms-fallback p {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+      .cms-fallback a {
+        color: #e04f2c;
+      }
+    </style>
   </head>
   <body>
-    <script src="../assets/vendor/sveltia-cms.js"></script>
+    <div id="cms-fallback" class="cms-fallback" hidden>
+      <h1>浏览器版本过低，后台无法加载</h1>
+      <p>
+        内容后台基于 Sveltia CMS，需要 <strong>Chrome / Edge 112+</strong>（Safari 16.4+、Firefox 113+）。
+        当前浏览器不支持其所需的 JavaScript 正则特性，因此页面空白。
+      </p>
+      <p>升级浏览器后刷新本页即可，网站前台浏览不受影响。</p>
+      <p>
+        <a href="https://www.google.cn/chrome/" target="_blank" rel="noopener">下载 Chrome</a>
+        ·
+        <a href="https://www.microsoft.com/edge" target="_blank" rel="noopener">下载 Edge</a>
+      </p>
+    </div>
+    <script>
+      // 检测正则 v 标志支持情况：不支持时给出明确提示，而不是白屏
+      var supportsVFlag = true;
+      try {
+        new RegExp('(?<x>a)\\k<x>', 'v');
+      } catch (error) {
+        supportsVFlag = false;
+      }
+
+      if (!supportsVFlag) {
+        document.getElementById('cms-fallback').hidden = false;
+      } else {
+        var script = document.createElement('script');
+        script.src = '../assets/vendor/sveltia-cms.js';
+        document.body.appendChild(script);
+      }
+    </script>
   </body>
 </html>
