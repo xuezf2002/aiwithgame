@@ -1,5 +1,6 @@
-[
-  {
+{
+  "items": [
+{
     "id": "signal-snake",
     "title": "信号贪吃蛇",
     "subtitle": "SIGNAL SNAKE",
@@ -55,4 +56,5 @@
     "tags": ["反应", "手速"],
     "featured": true
   }
-]
+  ]
+}

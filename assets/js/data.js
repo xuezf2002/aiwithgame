@@ -13,8 +13,15 @@ async function fetchJSON(path) {
 }
 
 export const loadSite = () => fetchJSON(PATHS.site);
-export const loadArticles = () => fetchJSON(PATHS.articles);
-export const loadGames = () => fetchJSON(PATHS.games);
+
+const asList = (data) => {
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.items)) return data.items;
+  return [];
+};
+
+export const loadArticles = async () => asList(await fetchJSON(PATHS.articles));
+export const loadGames = async () => asList(await fetchJSON(PATHS.games));
 
 export function escapeHTML(value = '') {
   return String(value)
