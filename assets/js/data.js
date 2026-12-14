@@ -1,3 +1,5 @@
+import { getLocale, localeMeta } from './i18n.js';
+
 const PATHS = {
   site: 'data/site.json',
   articles: 'data/articles.json',
@@ -52,7 +54,21 @@ export function formatDate(value) {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
-  return `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())}`;
+
+  const code = getLocale();
+  if (code === 'zh-Hans' || code === 'zh-Hant') {
+    return `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())}`;
+  }
+
+  try {
+    return new Intl.DateTimeFormat(localeMeta().dateLocale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    }).format(date);
+  } catch {
+    return `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())}`;
+  }
 }
 
 export function articleHref(id) {

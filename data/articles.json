@@ -2,118 +2,468 @@
   "items": [
     {
       "id": "reasoning-models-task-era",
-      "title": "推理模型进入「任务时代」：更长的思考，不等于更好的答案",
-      "excerpt": "当基准分数逐渐失去区分度，评测的重心正从「答对一道题」转向「完成一件真实的工作」。",
-      "category": "模型前沿",
+      "title": {
+        "zh-Hans": "推理模型进入「任务时代」：更长的思考，不等于更好的答案",
+        "zh-Hant": "推理模型進入「任務時代」：更長的思考，不等於更好的答案",
+        "en": "Reasoning models enter the \"task era\": longer thinking is not a better answer",
+        "ja": "推論モデルは「タスク時代」へ — 長く考えることは良い答えではない",
+        "ko": "추론 모델의 '과업 시대' — 더 오래 생각한다고 더 좋은 답은 아니다",
+        "es": "Los modelos de razonamiento entran en la \"era de las tareas\": pensar más no es responder mejor",
+        "fr": "Les modèles de raisonnement entrent dans l'« ère des tâches » : penser plus n'est pas mieux répondre",
+        "de": "Reasoning-Modelle im „Task-Zeitalter\": länger denken heißt nicht besser antworten"
+      },
+      "excerpt": {
+        "zh-Hans": "当基准分数逐渐失去区分度，评测的重心正从「答对一道题」转向「完成一件真实的工作」。",
+        "zh-Hant": "當基準分數逐漸失去區分度，評測的重心正從「答對一道題」轉向「完成一件真實的工作」。",
+        "en": "As benchmark scores lose their power to separate models, evaluation is shifting from getting a question right to finishing real work.",
+        "ja": "ベンチマークの点数が差を生まなくなると、評価の重心は「一問に正解する」から「実際の仕事をやり切る」へ移る。",
+        "ko": "벤치마크 점수가 변별력을 잃으면서 평가의 무게중심은 한 문제 맞히기에서 실제 업무 완수로 옮겨간다.",
+        "es": "Cuando las puntuaciones de los benchmarks dejan de discriminar, la evaluación pasa de acertar una pregunta a terminar un trabajo real.",
+        "fr": "À mesure que les scores des benchmarks cessent de départager les modèles, l'évaluation passe de « réussir une question » à « mener à bien un vrai travail ».",
+        "de": "Da Benchmark-Werte kaum noch unterscheiden, verschiebt sich die Bewertung vom Lösen einer Frage zum Abschließen einer echten Aufgabe."
+      },
+      "category": "models",
       "date": "2026-11-28",
       "author": "林深",
       "read_time": "7 min",
       "cover": "assets/covers/reasoning-models-task-era.jpg",
       "featured": true,
-      "tags": [
-        "推理模型",
-        "基准测试",
-        "Agent"
-      ],
-      "body": "过去一年，模型能力的叙事几乎被一个词主导：**推理**。从更长的思维链，到自动分解任务，再到在环境中反复试错，厂商们试图证明模型不仅知道答案，还会「想办法」得到答案。\n\n但当榜单分数不断逼近天花板，一个新问题浮出水面：**更长的思考，真的等于更好的结果吗？**\n\n## 从「答对」到「做完」\n\n传统基准测试更像考试：题目边界清晰、答案唯一、时间有限。真实工作却相反——需求含糊、信息残缺、标准会变。一个能解数学竞赛题的模型，未必能把一份混乱的会议记录整理成可执行的排期。\n\n于是，评测机构开始把重心转向任务级测试：给模型一个邮箱、几份文档和一个模糊目标，观察它能否在多轮操作后交付可用结果。这类测试更贵、更难复现，却更接近企业真正付费的场景。\n\n## 三个值得关注的信号\n\n1. **过程可审计**：模型能否解释每一步为什么这么做，比最终答案是否正确更容易建立信任。\n2. **失败可恢复**：任务中断后能否从检查点继续，而不是推倒重来。\n3. **边界感**：知道自己不该做什么，往往比多做一步更有价值。\n\n> 在真实业务里，一个会主动停下来问问题的模型，通常比一个自信地做错十步的模型更可靠。\n\n## 成本仍是隐形天花板\n\n推理时间越长，单次调用成本越高。对高频场景而言，模型每多「想」十秒，账单就会给出非常直接的反馈。这也是为什么混合路由、缓存与小模型蒸馏同时流行：不是所有任务都值得一次深度思考。\n\n## 接下来看什么\n\n下一阶段的竞争，可能不再是「谁的模型更聪明」，而是「谁能把思考过程变成可预测、可计价、可组合的工程能力」。对使用者来说，这也意味着评估方式要跟着改变：少看一次性的演示，多看一周的真实使用记录。"
+      "tags": {
+        "zh-Hans": [
+          "推理模型",
+          "基准测试",
+          "Agent"
+        ],
+        "zh-Hant": [
+          "推理模型",
+          "基準測試",
+          "Agent"
+        ],
+        "en": [
+          "Reasoning models",
+          "Benchmarks",
+          "Agents"
+        ],
+        "ja": [
+          "推論モデル",
+          "ベンチマーク",
+          "エージェント"
+        ],
+        "ko": [
+          "추론 모델",
+          "벤치마크",
+          "에이전트"
+        ],
+        "es": [
+          "Modelos de razonamiento",
+          "Benchmarks",
+          "Agentes"
+        ],
+        "fr": [
+          "Modèles de raisonnement",
+          "Benchmarks",
+          "Agents"
+        ],
+        "de": [
+          "Reasoning-Modelle",
+          "Benchmarks",
+          "Agenten"
+        ]
+      },
+      "body": {
+        "zh-Hans": "过去一年，模型能力的叙事几乎被一个词主导：**推理**。从更长的思维链，到自动分解任务，再到在环境中反复试错，厂商们试图证明模型不仅知道答案，还会「想办法」得到答案。\n\n但当榜单分数不断逼近天花板，一个新问题浮出水面：**更长的思考，真的等于更好的结果吗？**\n\n## 从「答对」到「做完」\n\n传统基准测试更像考试：题目边界清晰、答案唯一、时间有限。真实工作却相反——需求含糊、信息残缺、标准会变。一个能解数学竞赛题的模型，未必能把一份混乱的会议记录整理成可执行的排期。\n\n于是，评测机构开始把重心转向任务级测试：给模型一个邮箱、几份文档和一个模糊目标，观察它能否在多轮操作后交付可用结果。这类测试更贵、更难复现，却更接近企业真正付费的场景。\n\n## 三个值得关注的信号\n\n1. **过程可审计**：模型能否解释每一步为什么这么做，比最终答案是否正确更容易建立信任。\n2. **失败可恢复**：任务中断后能否从检查点继续，而不是推倒重来。\n3. **边界感**：知道自己不该做什么，往往比多做一步更有价值。\n\n> 在真实业务里，一个会主动停下来问问题的模型，通常比一个自信地做错十步的模型更可靠。\n\n## 成本仍是隐形天花板\n\n推理时间越长，单次调用成本越高。对高频场景而言，模型每多「想」十秒，账单就会给出非常直接的反馈。这也是为什么混合路由、缓存与小模型蒸馏同时流行：不是所有任务都值得一次深度思考。\n\n## 接下来看什么\n\n下一阶段的竞争，可能不再是「谁的模型更聪明」，而是「谁能把思考过程变成可预测、可计价、可组合的工程能力」。对使用者来说，这也意味着评估方式要跟着改变：少看一次性的演示，多看一周的真实使用记录。"
+      }
     },
     {
       "id": "ai-agent-workplace-checklist",
-      "title": "AI Agent 走进工位：一份企业落地前的检查清单",
-      "excerpt": "演示视频里的智能体几乎无所不能，真实业务里，决定成败的往往是权限、审计和失败后的兜底。",
-      "category": "产品观察",
+      "title": {
+        "zh-Hans": "AI Agent 走进工位：一份企业落地前的检查清单",
+        "zh-Hant": "AI Agent 走進工位：一份企業落地前的檢查清單",
+        "en": "AI agents at the desk: a pre-deployment checklist for enterprises",
+        "ja": "AI エージェントが職場へ — 企業導入前のチェックリスト",
+        "ko": "AI 에이전트가 일터로 — 기업 도입 전 체크리스트",
+        "es": "Agentes de IA en el puesto de trabajo: lista de verificación antes del despliegue",
+        "fr": "Les agents IA au bureau : une checklist avant déploiement",
+        "de": "KI-Agenten am Arbeitsplatz: eine Checkliste vor dem Rollout"
+      },
+      "excerpt": {
+        "zh-Hans": "演示视频里的智能体几乎无所不能，真实业务里，决定成败的往往是权限、审计和失败后的兜底。",
+        "zh-Hant": "演示影片裡的智慧體幾乎無所不能，真實業務裡，決定成敗的往往是權限、審計和失敗後的兜底。",
+        "en": "Agents in demos look omnipotent; in real businesses, permissions, auditing and graceful failure decide the outcome.",
+        "ja": "デモのエージェントは万能に見えるが、実際の業務では権限・監査・失敗時の備えが成否を分ける。",
+        "ko": "데모 속 에이전트는 만능처럼 보이지만 실제 업무에서는 권한·감사·실패 대비가 성패를 가른다.",
+        "es": "Los agentes de las demos parecen omnipotentes; en la empresa real deciden el resultado los permisos, la auditoría y el plan de fallos.",
+        "fr": "Les agents des démos semblent omniscients ; en entreprise, ce sont les permissions, l'audit et la reprise sur erreur qui font la différence.",
+        "de": "Agenten in Demos wirken allmächtig; im echten Betrieb entscheiden Rechte, Audit und Fehlerfall."
+      },
+      "category": "product",
       "date": "2026-11-25",
       "author": "周弭",
       "read_time": "6 min",
       "cover": "assets/covers/ai-agent-workplace-checklist.jpg",
       "featured": false,
-      "tags": [
-        "Agent",
-        "企业应用",
-        "工作流"
-      ],
-      "body": "演示视频里的 Agent 总是从容：读邮件、查资料、改表格、发通知，一气呵成。真实企业环境里，第一道坎往往不是模型能力，而是**权限**。\n\n## 先划清权限边界\n\n一个能代表员工发邮件的智能体，和一个只能起草草稿的智能体，风险完全不同。落地前至少要回答三个问题：它能访问哪些系统？能执行哪些写操作？出错后由谁负责？\n\n建议从「只读 + 草稿」开始，把最终确认权留在人手里，再逐步放开低风险动作。权限不是一次性配置，而是随着信任逐步扩张的曲线。\n\n## 把审计做在前面\n\n企业真正需要的不是「Agent 很聪明」，而是「我知道它做了什么」。每一步调用了哪个工具、读到了什么数据、产出了什么结果，都应该可回放。没有审计记录的自动化，规模越大越难管理。\n\n## 失败兜底比成功率更重要\n\n再好的 Agent 也会卡住。关键问题是：卡住之后怎么办？是静默失败、反复重试，还是把上下文完整交还给人类？设计良好的系统会设置明确的终止条件，并把未完成状态清楚地展示出来。\n\n## 用四个指标衡量价值\n\n- **节省时间**：人工完成同类任务的平均耗时\n- **返工率**：需要人类修改的比例\n- **可解释度**：员工能否理解结果的来源\n- **异常成本**：一次错误造成的额外处理成本\n\n## 小步上线，别做「全能助手」\n\n从一条高频、低风险、边界清晰的流程开始，比打造一个什么都能做的助手更现实。先让团队习惯与 Agent 协作，再谈扩展。"
+      "tags": {
+        "zh-Hans": [
+          "Agent",
+          "企业应用",
+          "工作流"
+        ],
+        "zh-Hant": [
+          "Agent",
+          "企業應用",
+          "工作流程"
+        ],
+        "en": [
+          "Agents",
+          "Enterprise",
+          "Workflows"
+        ],
+        "ja": [
+          "エージェント",
+          "企業導入",
+          "ワークフロー"
+        ],
+        "ko": [
+          "에이전트",
+          "기업 도입",
+          "워크플로"
+        ],
+        "es": [
+          "Agentes",
+          "Empresa",
+          "Flujos de trabajo"
+        ],
+        "fr": [
+          "Agents",
+          "Entreprise",
+          "Workflows"
+        ],
+        "de": [
+          "Agenten",
+          "Unternehmen",
+          "Workflows"
+        ]
+      },
+      "body": {
+        "zh-Hans": "演示视频里的 Agent 总是从容：读邮件、查资料、改表格、发通知，一气呵成。真实企业环境里，第一道坎往往不是模型能力，而是**权限**。\n\n## 先划清权限边界\n\n一个能代表员工发邮件的智能体，和一个只能起草草稿的智能体，风险完全不同。落地前至少要回答三个问题：它能访问哪些系统？能执行哪些写操作？出错后由谁负责？\n\n建议从「只读 + 草稿」开始，把最终确认权留在人手里，再逐步放开低风险动作。权限不是一次性配置，而是随着信任逐步扩张的曲线。\n\n## 把审计做在前面\n\n企业真正需要的不是「Agent 很聪明」，而是「我知道它做了什么」。每一步调用了哪个工具、读到了什么数据、产出了什么结果，都应该可回放。没有审计记录的自动化，规模越大越难管理。\n\n## 失败兜底比成功率更重要\n\n再好的 Agent 也会卡住。关键问题是：卡住之后怎么办？是静默失败、反复重试，还是把上下文完整交还给人类？设计良好的系统会设置明确的终止条件，并把未完成状态清楚地展示出来。\n\n## 用四个指标衡量价值\n\n- **节省时间**：人工完成同类任务的平均耗时\n- **返工率**：需要人类修改的比例\n- **可解释度**：员工能否理解结果的来源\n- **异常成本**：一次错误造成的额外处理成本\n\n## 小步上线，别做「全能助手」\n\n从一条高频、低风险、边界清晰的流程开始，比打造一个什么都能做的助手更现实。先让团队习惯与 Agent 协作，再谈扩展。"
+      }
     },
     {
       "id": "on-device-small-models",
-      "title": "端侧小模型爆发：手机厂商争夺的其实是「入口」",
-      "excerpt": "当 3B 级模型可以在本地流畅运行，AI 的竞争从云端算力转向了用户每天解锁屏幕的那一秒。",
-      "category": "行业动态",
+      "title": {
+        "zh-Hans": "端侧小模型爆发：手机厂商争夺的其实是「入口」",
+        "zh-Hant": "端側小模型爆發：手機廠商爭奪的其實是「入口」",
+        "en": "On-device small models take off: phone makers are really fighting for the entry point",
+        "ja": "オンデバイス小型モデルの勃発 — スマホ各社が争うのは「入口」だ",
+        "ko": "온디바이스 소형 모델의 부상 — 스마트폰 제조사가 노리는 것은 '입구'",
+        "es": "Auge de los modelos pequeños en el dispositivo: los fabricantes pelean por la \"entrada\"",
+        "fr": "L'essor des petits modèles embarqués : ce que se disputent les fabricants, c'est l'« entrée »",
+        "de": "Kleine On-Device-Modelle im Aufwind: Handyhersteller kämpfen um den „Einstiegspunkt\""
+      },
+      "excerpt": {
+        "zh-Hans": "当 3B 级模型可以在本地流畅运行，AI 的竞争从云端算力转向了用户每天解锁屏幕的那一秒。",
+        "zh-Hant": "當 3B 級模型可以在本地流暢執行，AI 的競爭從雲端算力轉向了使用者每天解鎖螢幕的那一秒。",
+        "en": "Once 3B-class models run smoothly on a phone, competition moves from cloud compute to the second a user unlocks the screen.",
+        "ja": "3B 級モデルが端末で滑らかに動けば、競争はクラウドの計算力から画面を解除する一秒へ移る。",
+        "ko": "3B급 모델이 기기에서 부드럽게 돌아가면, 경쟁은 클라우드 연산에서 화면 잠금을 푸는 1초로 옮겨간다.",
+        "es": "Cuando un modelo de 3B corre fluido en el móvil, la competencia pasa de la nube al segundo en que desbloqueas la pantalla.",
+        "fr": "Dès qu'un modèle 3B tourne en local, la concurrence quitte le cloud pour la seconde où l'on déverrouille l'écran.",
+        "de": "Wenn 3B-Modelle lokal flüssig laufen, verschiebt sich der Wettbewerb von der Cloud auf die Sekunde des Entsperrens."
+      },
+      "category": "industry",
       "date": "2026-11-22",
       "author": "苏禾",
       "read_time": "5 min",
       "cover": "assets/covers/on-device-small-models.jpg",
       "featured": false,
-      "tags": [
-        "端侧 AI",
-        "小模型",
-        "手机"
-      ],
-      "body": "过去两年，端侧 AI 的宣传语几乎一致：更快、更私密、更省流量。但真正让厂商兴奋的并不是这些功能点，而是**入口**。\n\n## 3B 模型改变了什么\n\n当量化后的 3B 级模型能在中端手机上以可接受的速度运行，语音助手、相册搜索、输入法联想都可以不再依赖云端往返。延迟从秒级降到毫秒级，体验的连续性完全不同。\n\n更重要的是，本地模型可以持续读取屏幕上下文。它知道你正在看哪封邮件、哪张照片、哪段日程——这是云端助手很难自然获得的语境。\n\n## 手机厂商的真实算盘\n\n谁掌握了系统级入口，谁就掌握了默认助手的位置。这个位置可以延伸出订阅、应用分发与开发者生态。相比单次调用云模型的费用，端侧推理的边际成本更低，也更适合长期在线。\n\n## 云端不会被取代\n\n端侧模型擅长即时、私密、轻量的任务；复杂推理、长文档分析和多模态生成仍然需要云端。未来的形态更可能是路由：简单任务本地完成，复杂任务无缝上云。\n\n## 用户会为什么买单\n\n用户不会为「参数」买单，只会为「少一步操作」买单。端侧 AI 真正的胜负手，是能否把能力藏进系统细节里，让人感觉不到 AI 的存在，却再也回不去。"
+      "tags": {
+        "zh-Hans": [
+          "端侧 AI",
+          "小模型",
+          "手机"
+        ],
+        "zh-Hant": [
+          "端側 AI",
+          "小模型",
+          "手機"
+        ],
+        "en": [
+          "On-device AI",
+          "Small models",
+          "Phones"
+        ],
+        "ja": [
+          "オンデバイス AI",
+          "小型モデル",
+          "スマホ"
+        ],
+        "ko": [
+          "온디바이스 AI",
+          "소형 모델",
+          "스마트폰"
+        ],
+        "es": [
+          "IA en el dispositivo",
+          "Modelos pequeños",
+          "Móviles"
+        ],
+        "fr": [
+          "IA embarquée",
+          "Petits modèles",
+          "Mobiles"
+        ],
+        "de": [
+          "On-Device-KI",
+          "Kleine Modelle",
+          "Smartphones"
+        ]
+      },
+      "body": {
+        "zh-Hans": "过去两年，端侧 AI 的宣传语几乎一致：更快、更私密、更省流量。但真正让厂商兴奋的并不是这些功能点，而是**入口**。\n\n## 3B 模型改变了什么\n\n当量化后的 3B 级模型能在中端手机上以可接受的速度运行，语音助手、相册搜索、输入法联想都可以不再依赖云端往返。延迟从秒级降到毫秒级，体验的连续性完全不同。\n\n更重要的是，本地模型可以持续读取屏幕上下文。它知道你正在看哪封邮件、哪张照片、哪段日程——这是云端助手很难自然获得的语境。\n\n## 手机厂商的真实算盘\n\n谁掌握了系统级入口，谁就掌握了默认助手的位置。这个位置可以延伸出订阅、应用分发与开发者生态。相比单次调用云模型的费用，端侧推理的边际成本更低，也更适合长期在线。\n\n## 云端不会被取代\n\n端侧模型擅长即时、私密、轻量的任务；复杂推理、长文档分析和多模态生成仍然需要云端。未来的形态更可能是路由：简单任务本地完成，复杂任务无缝上云。\n\n## 用户会为什么买单\n\n用户不会为「参数」买单，只会为「少一步操作」买单。端侧 AI 真正的胜负手，是能否把能力藏进系统细节里，让人感觉不到 AI 的存在，却再也回不去。"
+      }
     },
     {
       "id": "open-source-gap",
-      "title": "开源模型还在追赶吗？把差距拆成三件事看",
-      "excerpt": "通用能力、推理深度与工程生态，三条曲线的斜率并不相同。简单地谈「追平」或「落后」都过于粗糙。",
-      "category": "研究解读",
+      "title": {
+        "zh-Hans": "开源模型还在追赶吗？把差距拆成三件事看",
+        "zh-Hant": "開源模型還在追趕嗎？把差距拆成三件事看",
+        "en": "Are open models still catching up? Split the gap into three parts",
+        "ja": "オープンモデルはまだ追いかけているのか — 格差を三つに分けて見る",
+        "ko": "오픈소스 모델은 아직 따라잡는 중일까 — 격차를 세 가지로 나눠 보기",
+        "es": "¿Siguen los modelos abiertos alcanzando la frontera? El desfase, en tres partes",
+        "fr": "Les modèles ouverts rattrapent-ils encore ? Découper l'écart en trois",
+        "de": "Holen offene Modelle noch auf? Den Abstand in drei Teile zerlegen"
+      },
+      "excerpt": {
+        "zh-Hans": "通用能力、推理深度与工程生态，三条曲线的斜率并不相同。简单地谈「追平」或「落后」都过于粗糙。",
+        "zh-Hant": "通用能力、推理深度與工程生態，三條曲線的斜率並不相同。簡單地談「追平」或「落後」都過於粗糙。",
+        "en": "General ability, depth of reasoning and engineering ecosystem: the three curves have different slopes. \"Caught up\" or \"behind\" is too crude.",
+        "ja": "汎用能力・推論の深さ・エンジニアリング生態系。三本の曲線の傾きは同じではない。「追いついた／遅れている」では粗すぎる。",
+        "ko": "범용 능력, 추론 깊이, 엔지니어링 생태계 — 세 곡선의 기울기는 다르다. '따라잡았다/뒤졌다'는 너무 거칠다.",
+        "es": "Capacidad general, profundidad de razonamiento y ecosistema: las tres curvas no tienen la misma pendiente.",
+        "fr": "Capacité générale, profondeur de raisonnement, écosystème d'ingénierie : trois courbes, trois pentes. « Rattrapé » ou « en retard » est trop grossier.",
+        "de": "Allgemeine Fähigkeit, Reasoning-Tiefe, Engineering-Ökosystem: Die drei Kurven haben unterschiedliche Steigungen."
+      },
+      "category": "research",
       "date": "2026-11-19",
       "author": "陈默",
       "read_time": "6 min",
       "cover": "assets/covers/open-source-gap.jpg",
       "featured": false,
-      "tags": [
-        "开源模型",
-        "评测",
-        "生态"
-      ],
-      "body": "「开源模型还差几个月？」这个问题每隔一段时间就会被重新问一遍。但把差距拆开看，会发现三条曲线的斜率并不相同。\n\n## 通用能力：差距在缩小\n\n在写作、摘要、翻译和常规问答上，头部开源模型与闭源模型的体感差距已经不大。对多数应用来说，这些能力足以支撑产品上线，而且成本更低、部署更可控。\n\n## 推理深度：仍在追赶\n\n真正拉开距离的是长链条推理、复杂工具调用和少样本下的稳定性。闭源模型在训练数据、强化学习环境和推理算力上的投入，仍然构成明显优势。开源社区的复现速度很快，但复现不等于超越。\n\n## 工程生态：最容易被忽视\n\n模型权重只是起点。推理框架、量化工具、评测集、部署文档、社区支持，决定了模型能否真正进入生产环境。一个稍弱但工具链完整的模型，往往比一个更强但难以部署的模型更有价值。\n\n> 开源的价值不只是「免费」，而是把选择权交还给使用者：可以选择模型、选择部署位置，也可以选择退出。\n\n## 结论：不是追平，而是可选择\n\n与其问开源是否已经追平，不如问：在你的场景里，哪条曲线的差距可以接受？如果任务是标准化、成本敏感、数据不能出域，开源往往已经是更优解；如果任务需要极限推理，闭源仍然领先。\n\n成熟的团队不会押注单一模型，而是建立一套可以随时替换的评测与路由机制。"
+      "tags": {
+        "zh-Hans": [
+          "开源模型",
+          "评测",
+          "生态"
+        ],
+        "zh-Hant": [
+          "開源模型",
+          "評測",
+          "生態"
+        ],
+        "en": [
+          "Open models",
+          "Evaluation",
+          "Ecosystem"
+        ],
+        "ja": [
+          "オープンモデル",
+          "評価",
+          "エコシステム"
+        ],
+        "ko": [
+          "오픈 모델",
+          "평가",
+          "생태계"
+        ],
+        "es": [
+          "Modelos abiertos",
+          "Evaluación",
+          "Ecosistema"
+        ],
+        "fr": [
+          "Modèles ouverts",
+          "Évaluation",
+          "Écosystème"
+        ],
+        "de": [
+          "Offene Modelle",
+          "Evaluation",
+          "Ökosystem"
+        ]
+      },
+      "body": {
+        "zh-Hans": "「开源模型还差几个月？」这个问题每隔一段时间就会被重新问一遍。但把差距拆开看，会发现三条曲线的斜率并不相同。\n\n## 通用能力：差距在缩小\n\n在写作、摘要、翻译和常规问答上，头部开源模型与闭源模型的体感差距已经不大。对多数应用来说，这些能力足以支撑产品上线，而且成本更低、部署更可控。\n\n## 推理深度：仍在追赶\n\n真正拉开距离的是长链条推理、复杂工具调用和少样本下的稳定性。闭源模型在训练数据、强化学习环境和推理算力上的投入，仍然构成明显优势。开源社区的复现速度很快，但复现不等于超越。\n\n## 工程生态：最容易被忽视\n\n模型权重只是起点。推理框架、量化工具、评测集、部署文档、社区支持，决定了模型能否真正进入生产环境。一个稍弱但工具链完整的模型，往往比一个更强但难以部署的模型更有价值。\n\n> 开源的价值不只是「免费」，而是把选择权交还给使用者：可以选择模型、选择部署位置，也可以选择退出。\n\n## 结论：不是追平，而是可选择\n\n与其问开源是否已经追平，不如问：在你的场景里，哪条曲线的差距可以接受？如果任务是标准化、成本敏感、数据不能出域，开源往往已经是更优解；如果任务需要极限推理，闭源仍然领先。\n\n成熟的团队不会押注单一模型，而是建立一套可以随时替换的评测与路由机制。"
+      }
     },
     {
       "id": "controllable-video-generation",
-      "title": "视频生成进入「可控」阶段：分镜、角色与一致性",
-      "excerpt": "从「生成一段好看的视频」到「按镜头语言完成一支片子」，工具链正在补齐最关键的那块拼图。",
-      "category": "工具实测",
+      "title": {
+        "zh-Hans": "视频生成进入「可控」阶段：分镜、角色与一致性",
+        "zh-Hant": "影片生成進入「可控」階段：分鏡、角色與一致性",
+        "en": "Video generation enters its \"controllable\" phase: shots, characters, consistency",
+        "ja": "動画生成は「制御可能」な段階へ — ショット、キャラクター、一貫性",
+        "ko": "영상 생성의 '제어 가능' 단계 — 숏, 캐릭터, 일관성",
+        "es": "La generación de vídeo entra en su fase \"controlable\": planos, personajes y consistencia",
+        "fr": "La génération vidéo entre dans sa phase « contrôlable » : plans, personnages, cohérence",
+        "de": "Videogenerierung wird „steuerbar\": Einstellungen, Figuren, Konsistenz"
+      },
+      "excerpt": {
+        "zh-Hans": "从「生成一段好看的视频」到「按镜头语言完成一支片子」，工具链正在补齐最关键的那块拼图。",
+        "zh-Hant": "從「生成一段好看的影片」到「按鏡頭語言完成一支片子」，工具鏈正在補齊最關鍵的那塊拼圖。",
+        "en": "From \"generate a pretty clip\" to \"shoot a piece with real shot language\" — the toolchain is filling in the missing piece.",
+        "ja": "「きれいな動画を作る」から「カメラ言語で一本の作品を仕上げる」へ。ツール群が最後のピースを埋めつつある。",
+        "ko": "'예쁜 영상 만들기'에서 '촬영 언어로 한 편의 영상 완성하기'로. 툴체인이 핵심 퍼즐을 채우고 있다.",
+        "es": "De \"generar un clip bonito\" a \"rodar una pieza con lenguaje cinematográfico\": la cadena de herramientas completa la pieza clave.",
+        "fr": "De « générer un joli clip » à « tourner un film avec un vrai langage de plans », la chaîne d’outils comble la pièce maîtresse.",
+        "de": "Vom „schönen Clip erzeugen\" zum „Film mit echter Bildsprache drehen\" – die Toolchain schließt die entscheidende Lücke."
+      },
+      "category": "tools",
       "date": "2026-11-16",
       "author": "顾言",
       "read_time": "5 min",
       "cover": "assets/covers/controllable-video-generation.jpg",
       "featured": false,
-      "tags": [
-        "视频生成",
-        "创作工具",
-        "实测"
-      ],
-      "body": "第一代视频生成模型解决的是「有没有」。第二代要解决的是「像不像」。而现在，竞争焦点变成了「听不听话」。\n\n## 分镜成为一等公民\n\n过去的提示词更像许愿：写一段描述，等待一个惊喜。新的工作流开始支持先定镜头，再生成内容：景别、运镜、时长、转场都可以单独指定。创作者第一次可以用接近剪辑的方式与模型协作。\n\n## 角色一致性\n\n同一角色在不同镜头里「换脸」，曾是视频生成最劝退的问题。通过参考图、角色 ID 与局部重绘的组合，主流工具已经能把一致性维持在可用水平。虽然长镜头和极端角度仍会露馅，但短片段拼接已经足够支撑叙事。\n\n## 工作流而不是抽卡\n\n真正提高效率的不是单次生成质量，而是可重复的工作流：脚本拆解、镜头表、素材管理、局部修改、版本对比。工具链越完整，创作者越敢把项目交给它。\n\n## 仍然不够好的地方\n\n手部动作、画面文字、快速运动与复杂物理交互，依然是失败高发区。此外，版权与训练数据的透明度问题，仍然会限制商业项目的使用范围。\n\n## 给创作者的建议\n\n把视频模型当作一个需要精确沟通的摄影团队，而不是一个许愿池。准备清晰的参考、明确的镜头语言与可控的迭代节奏，比堆砌形容词更有效。"
+      "tags": {
+        "zh-Hans": [
+          "视频生成",
+          "创作工具",
+          "实测"
+        ],
+        "zh-Hant": [
+          "影片生成",
+          "創作工具",
+          "實測"
+        ],
+        "en": [
+          "Video generation",
+          "Creative tools",
+          "Hands-on"
+        ],
+        "ja": [
+          "動画生成",
+          "制作ツール",
+          "実測"
+        ],
+        "ko": [
+          "영상 생성",
+          "창작 도구",
+          "실사용"
+        ],
+        "es": [
+          "Generación de vídeo",
+          "Herramientas",
+          "Prueba"
+        ],
+        "fr": [
+          "Génération vidéo",
+          "Outils créatifs",
+          "Test"
+        ],
+        "de": [
+          "Videogenerierung",
+          "Kreativtools",
+          "Praxistest"
+        ]
+      },
+      "body": {
+        "zh-Hans": "第一代视频生成模型解决的是「有没有」。第二代要解决的是「像不像」。而现在，竞争焦点变成了「听不听话」。\n\n## 分镜成为一等公民\n\n过去的提示词更像许愿：写一段描述，等待一个惊喜。新的工作流开始支持先定镜头，再生成内容：景别、运镜、时长、转场都可以单独指定。创作者第一次可以用接近剪辑的方式与模型协作。\n\n## 角色一致性\n\n同一角色在不同镜头里「换脸」，曾是视频生成最劝退的问题。通过参考图、角色 ID 与局部重绘的组合，主流工具已经能把一致性维持在可用水平。虽然长镜头和极端角度仍会露馅，但短片段拼接已经足够支撑叙事。\n\n## 工作流而不是抽卡\n\n真正提高效率的不是单次生成质量，而是可重复的工作流：脚本拆解、镜头表、素材管理、局部修改、版本对比。工具链越完整，创作者越敢把项目交给它。\n\n## 仍然不够好的地方\n\n手部动作、画面文字、快速运动与复杂物理交互，依然是失败高发区。此外，版权与训练数据的透明度问题，仍然会限制商业项目的使用范围。\n\n## 给创作者的建议\n\n把视频模型当作一个需要精确沟通的摄影团队，而不是一个许愿池。准备清晰的参考、明确的镜头语言与可控的迭代节奏，比堆砌形容词更有效。"
+      }
     },
     {
       "id": "inference-cost-energy",
-      "title": "推理成本还能降多少？答案藏在能效比里",
-      "excerpt": "芯片、量化、稀疏化与调度策略，四条路径同时推进。真正限制 AI 普及的，可能不是模型能力，而是每一次调用的电费。",
-      "category": "行业动态",
+      "title": {
+        "zh-Hans": "推理成本还能降多少？答案藏在能效比里",
+        "zh-Hant": "推理成本還能降多少？答案藏在能效比裡",
+        "en": "How much lower can inference costs go? The answer is in efficiency per watt",
+        "ja": "推論コストはどこまで下がるのか — 答えは電力効率にある",
+        "ko": "추론 비용은 얼마나 더 내려갈까 — 답은 전력 효율에 있다",
+        "es": "¿Cuánto más pueden bajar los costes de inferencia? La respuesta está en la eficiencia energética",
+        "fr": "Jusqu'où les coûts d'inférence peuvent-ils baisser ? La réponse est dans l'efficacité énergétique",
+        "de": "Wie weit können Inferenzkosten sinken? Die Antwort liegt in der Energieeffizienz"
+      },
+      "excerpt": {
+        "zh-Hans": "芯片、量化、稀疏化与调度策略，四条路径同时推进。真正限制 AI 普及的，可能不是模型能力，而是每一次调用的电费。",
+        "zh-Hant": "晶片、量化、稀疏化與調度策略，四條路徑同時推進。真正限制 AI 普及的，可能不是模型能力，而是每一次呼叫的電費。",
+        "en": "Chips, quantization, sparsity and scheduling all advance at once. What limits AI adoption may be the electricity bill of each call.",
+        "ja": "チップ、量子化、スパース化、スケジューリングが同時に進む。AI の普及を縛るのは能力ではなく、一回の呼び出しの電気代かもしれない。",
+        "ko": "칩, 양자화, 희소화, 스케줄링이 동시에 나아간다. AI 확산을 가로막는 것은 모델 능력이 아니라 호출 한 번의 전기요금일 수 있다.",
+        "es": "Chips, cuantización, dispersión y planificación avanzan a la vez. Lo que frena la IA puede ser la factura eléctrica de cada llamada.",
+        "fr": "Puce, quantification, parcimonie et ordonnancement progressent ensemble. Ce qui freine l'IA, c'est peut-être la facture d'électricité de chaque appel.",
+        "de": "Chips, Quantisierung, Sparsity und Scheduling laufen parallel. Was KI bremst, ist womöglich die Stromrechnung pro Aufruf."
+      },
+      "category": "industry",
       "date": "2026-11-12",
       "author": "林深",
       "read_time": "6 min",
       "cover": "assets/covers/inference-cost-energy.jpg",
       "featured": false,
-      "tags": [
-        "AI 芯片",
-        "推理成本",
-        "能效"
-      ],
-      "body": "每一次 AI 调用背后，都有一张真实的电费单。当模型参数和上下文长度一起上涨，推理成本成为产品能否规模化的关键变量。\n\n## 芯片：能效比取代峰值算力\n\n在推理场景里，峰值算力只是故事的一半。每瓦性能、内存带宽和互联效率，决定了数据在芯片之间搬运的成本。新一代加速器几乎都把重心放在「少搬数据、多算有效功」上。\n\n## 量化与稀疏化\n\n把模型压缩到更低精度，是最直接的降本手段。4 位量化已经从实验走向默认配置，稀疏化则通过跳过无效计算进一步压低成本。难点在于，压缩之后如何保持输出质量稳定。\n\n## 调度也是算法\n\n不是所有请求都需要最大的模型和最长的上下文。请求路由、前缀缓存、批处理与动态卸载，都会直接影响单位成本。聪明的调度系统，往往比换一代芯片更快看到账单变化。\n\n## 成本下降不等于免费\n\n即使单位推理成本持续下降，总支出仍可能上升——因为用量增长得更快。更便宜的 AI 会解锁更多场景，而更多场景又会带来更多调用。这是典型的杰文斯悖论。\n\n## 结语\n\n推理成本的竞争，最终会变成系统工程能力的竞争：芯片、框架、调度与产品设计的协同。对应用团队来说，最实际的动作是建立细粒度的成本观测，从第一天起就知道钱花在了哪里。"
+      "tags": {
+        "zh-Hans": [
+          "AI 芯片",
+          "推理成本",
+          "能效"
+        ],
+        "zh-Hant": [
+          "AI 晶片",
+          "推理成本",
+          "能效"
+        ],
+        "en": [
+          "AI chips",
+          "Inference cost",
+          "Efficiency"
+        ],
+        "ja": [
+          "AI チップ",
+          "推論コスト",
+          "電力効率"
+        ],
+        "ko": [
+          "AI 칩",
+          "추론 비용",
+          "전력 효율"
+        ],
+        "es": [
+          "Chips de IA",
+          "Coste de inferencia",
+          "Eficiencia"
+        ],
+        "fr": [
+          "Puces IA",
+          "Coût d'inférence",
+          "Efficacité"
+        ],
+        "de": [
+          "KI-Chips",
+          "Inferenzkosten",
+          "Effizienz"
+        ]
+      },
+      "body": {
+        "zh-Hans": "每一次 AI 调用背后，都有一张真实的电费单。当模型参数和上下文长度一起上涨，推理成本成为产品能否规模化的关键变量。\n\n## 芯片：能效比取代峰值算力\n\n在推理场景里，峰值算力只是故事的一半。每瓦性能、内存带宽和互联效率，决定了数据在芯片之间搬运的成本。新一代加速器几乎都把重心放在「少搬数据、多算有效功」上。\n\n## 量化与稀疏化\n\n把模型压缩到更低精度，是最直接的降本手段。4 位量化已经从实验走向默认配置，稀疏化则通过跳过无效计算进一步压低成本。难点在于，压缩之后如何保持输出质量稳定。\n\n## 调度也是算法\n\n不是所有请求都需要最大的模型和最长的上下文。请求路由、前缀缓存、批处理与动态卸载，都会直接影响单位成本。聪明的调度系统，往往比换一代芯片更快看到账单变化。\n\n## 成本下降不等于免费\n\n即使单位推理成本持续下降，总支出仍可能上升——因为用量增长得更快。更便宜的 AI 会解锁更多场景，而更多场景又会带来更多调用。这是典型的杰文斯悖论。\n\n## 结语\n\n推理成本的竞争，最终会变成系统工程能力的竞争：芯片、框架、调度与产品设计的协同。对应用团队来说，最实际的动作是建立细粒度的成本观测，从第一天起就知道钱花在了哪里。"
+      }
     },
     {
       "id": "aa-1",
-      "title": "123test",
-      "excerpt": "test",
-      "category": "模型前沿",
+      "title": {
+        "zh-Hans": "123test"
+      },
+      "excerpt": {
+        "zh-Hans": "test"
+      },
+      "category": "models",
       "date": "2026-12-14T13:15:00",
       "author": "111",
       "read_time": "",
       "cover": "",
       "featured": false,
-      "tags": [],
-      "body": "test"
+      "tags": {
+        "zh-Hans": []
+      },
+      "body": {
+        "zh-Hans": "test"
+      }
     }
   ]
 }

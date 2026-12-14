@@ -9,21 +9,50 @@ import {
   pad2,
   safeUrl,
 } from './data.js';
+import {
+  applyI18n,
+  initI18n,
+  label,
+  onLocaleChange,
+  pick,
+  t,
+} from './i18n.js';
 import { initChrome, initReveal, renderTicker } from './ui.js';
 
+initI18n();
 initChrome();
+
+const state = { site: null, articles: [], games: [] };
 
 function mediaMarkup(article, { eager = false } = {}) {
   const cover = safeUrl(article.cover);
-  const label = escapeHTML(article.category || '情报');
+  const fallbackLabel = escapeHTML(label('cat', article.category) || 'SIGNAL');
   const img = cover
-    ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(article.title)}" ${
+    ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(pick(article.title))}" ${
         eager ? 'loading="eager"' : 'loading="lazy"'
       } decoding="async" />`
     : '';
-  return `<div class="story-media ${cover ? '' : 'media--error'}" data-fallback="${label}">${img}<span class="story-index">${pad2(
+  return `<div class="story-media ${cover ? '' : 'media--error'}" data-fallback="${fallbackLabel}">${img}<span class="story-index">${pad2(
     article._index,
   )}</span></div>`;
+}
+
+function metaMarkup(article, { withAuthor = false } = {}) {
+  return `<div class="meta">
+            <span class="cat">${escapeHTML(label('cat', article.category))}</span>
+            <span class="dot"></span>
+            <time datetime="${escapeHTML(article.date || '')}">${formatDate(article.date)}</time>
+            ${
+              withAuthor && article.author
+                ? `<span class="dot"></span><span>${escapeHTML(article.author)}</span>`
+                : ''
+            }
+            ${
+              article.read_time
+                ? `<span class="dot"></span><span>${escapeHTML(article.read_time)}</span>`
+                : ''
+            }
+          </div>`;
 }
 
 function storyCard(article) {
@@ -32,19 +61,10 @@ function storyCard(article) {
       <a class="story-link" href="${articleHref(article.id)}">
         ${mediaMarkup(article)}
         <div class="story-body">
-          <div class="meta">
-            <span class="cat">${escapeHTML(article.category || '情报')}</span>
-            <span class="dot"></span>
-            <time datetime="${escapeHTML(article.date || '')}">${formatDate(article.date)}</time>
-            ${
-              article.read_time
-                ? `<span class="dot"></span><span>${escapeHTML(article.read_time)}</span>`
-                : ''
-            }
-          </div>
-          <h3 class="story-title">${escapeHTML(article.title)}</h3>
-          <p class="story-excerpt">${escapeHTML(article.excerpt || '')}</p>
-          <span class="story-read">阅读全文 <span class="arrow">→</span></span>
+          ${metaMarkup(article)}
+          <h3 class="story-title">${escapeHTML(pick(article.title))}</h3>
+          <p class="story-excerpt">${escapeHTML(pick(article.excerpt) || '')}</p>
+          <span class="story-read">${t('story.read')} <span class="arrow">→</span></span>
         </div>
       </a>
     </article>`;
@@ -56,25 +76,11 @@ function featuredCard(article) {
       <a class="story-link" href="${articleHref(article.id)}">
         ${mediaMarkup(article, { eager: true })}
         <div class="story-body">
-          <span class="story-tag">主推 / FEATURED</span>
-          <div class="meta">
-            <span class="cat">${escapeHTML(article.category || '情报')}</span>
-            <span class="dot"></span>
-            <time datetime="${escapeHTML(article.date || '')}">${formatDate(article.date)}</time>
-            ${
-              article.author
-                ? `<span class="dot"></span><span>${escapeHTML(article.author)}</span>`
-                : ''
-            }
-            ${
-              article.read_time
-                ? `<span class="dot"></span><span>${escapeHTML(article.read_time)}</span>`
-                : ''
-            }
-          </div>
-          <h3 class="story-title">${escapeHTML(article.title)}</h3>
-          <p class="story-excerpt">${escapeHTML(article.excerpt || '')}</p>
-          <span class="story-read">阅读全文 <span class="arrow">→</span></span>
+          <span class="story-tag">${escapeHTML(t('story.featured'))}</span>
+          ${metaMarkup(article, { withAuthor: true })}
+          <h3 class="story-title">${escapeHTML(pick(article.title))}</h3>
+          <p class="story-excerpt">${escapeHTML(pick(article.excerpt) || '')}</p>
+          <span class="story-read">${t('story.read')} <span class="arrow">→</span></span>
         </div>
       </a>
     </article>`;
@@ -84,14 +90,14 @@ function applySiteSettings(site) {
   if (!site) return;
 
   const pairs = [
-    ['[data-site="site_name"]', site.site_name],
-    ['[data-site="tagline"]', site.tagline],
-    ['[data-site="hero_kicker"]', site.hero_kicker],
-    ['[data-site="hero_line_1"]', site.hero_line_1],
-    ['[data-site="hero_line_2"]', site.hero_line_2],
-    ['[data-site="hero_emphasis"]', site.hero_emphasis],
-    ['[data-site="hero_note"]', site.hero_note],
-    ['[data-site="footer_note"]', site.footer_note],
+    ['[data-site="site_name"]', pick(site.site_name)],
+    ['[data-site="tagline"]', pick(site.tagline)],
+    ['[data-site="hero_kicker"]', pick(site.hero_kicker)],
+    ['[data-site="hero_line_1"]', pick(site.hero_line_1)],
+    ['[data-site="hero_line_2"]', pick(site.hero_line_2)],
+    ['[data-site="hero_emphasis"]', pick(site.hero_emphasis)],
+    ['[data-site="hero_note"]', pick(site.hero_note)],
+    ['[data-site="footer_note"]', pick(site.footer_note)],
   ];
 
   pairs.forEach(([selector, value]) => {
@@ -101,9 +107,16 @@ function applySiteSettings(site) {
     });
   });
 
-  if (site.description) {
+  const siteName = pick(site.site_name);
+  const tagline = pick(site.tagline);
+  if (siteName || tagline) {
+    document.title = [siteName, tagline].filter(Boolean).join(' — ');
+  }
+
+  const description = pick(site.description);
+  if (description) {
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', site.description);
+    if (meta) meta.setAttribute('content', description);
   }
 
   const stats = document.querySelector('[data-stats]');
@@ -113,7 +126,7 @@ function applySiteSettings(site) {
         (item) => `
         <div class="hero-stat">
           <div class="value">${escapeHTML(item.value || '')}</div>
-          <div class="label">${escapeHTML(item.label || '')}</div>
+          <div class="label">${escapeHTML(pick(item.label))}</div>
         </div>`,
       )
       .join('');
@@ -125,7 +138,7 @@ function applySiteSettings(site) {
       .map((item) => {
         const href = safeUrl(item.url, { mailto: true });
         if (!href) return '';
-        return `<a href="${escapeHTML(href)}" rel="noopener">${escapeHTML(item.label || '')} ↗</a>`;
+        return `<a href="${escapeHTML(href)}" rel="noopener">${escapeHTML(pick(item.label))} ↗</a>`;
       })
       .join('');
   });
@@ -141,7 +154,7 @@ function renderSignalPanel(articles) {
 
   if (index) index.textContent = pad2(featured._index);
   if (title) {
-    title.textContent = featured.title;
+    title.textContent = pick(featured.title);
     title.setAttribute('href', articleHref(featured.id));
   }
   if (date) date.textContent = formatDate(featured.date);
@@ -152,35 +165,39 @@ function renderSignalPanel(articles) {
         (article) => `
         <a href="${articleHref(article.id)}">
           <span class="idx">${pad2(article._index)}</span>
-          <span>${escapeHTML(article.title)}</span>
+          <span>${escapeHTML(pick(article.title))}</span>
         </a>`,
       )
       .join('');
   }
 }
 
+function updateCount(visible) {
+  const count = document.querySelector('[data-count]');
+  if (!count) return;
+  const total = document.querySelectorAll('[data-feed] .story').length;
+  count.innerHTML = `<b>${pad2(visible)}</b> / ${pad2(total)} SIGNALS`;
+}
+
 function renderFilters(articles) {
   const bar = document.querySelector('[data-filters]');
-  const count = document.querySelector('[data-count]');
   if (!bar) return;
 
   const categories = [...new Set(articles.map((article) => article.category).filter(Boolean))];
   bar.innerHTML = [
-    `<button class="chip is-active" type="button" data-filter="all">全部</button>`,
+    `<button class="chip is-active" type="button" data-filter="all">${escapeHTML(t('filter.all'))}</button>`,
     ...categories.map(
       (category) =>
         `<button class="chip" type="button" data-filter="${escapeHTML(category)}">${escapeHTML(
-          category,
+          label('cat', category),
         )}</button>`,
     ),
   ].join('');
 
-  const updateCount = (visible) => {
-    if (!count) return;
-    count.innerHTML = `<b>${pad2(visible)}</b> / ${pad2(articles.length)} SIGNALS`;
-  };
-
   updateCount(articles.length);
+
+  if (bar.dataset.bound === 'true') return;
+  bar.dataset.bound = 'true';
 
   bar.addEventListener('click', (event) => {
     const button = event.target.closest('[data-filter]');
@@ -205,6 +222,10 @@ function renderFilters(articles) {
   });
 }
 
+function indexIsFeatured(article) {
+  return article._featured;
+}
+
 function renderFeed(articles) {
   const feed = document.querySelector('[data-feed]');
   if (!feed) return;
@@ -217,17 +238,12 @@ function renderFeed(articles) {
   }
 
   feed.innerHTML = articles
-    .map((article, index) => ({ ...article, _index: index + 1 }))
     .map((article) => (indexIsFeatured(article) ? featuredCard(article) : storyCard(article)))
     .join('');
 
   initImageFallbacks(feed);
-  renderFilters(articles.map((article, index) => ({ ...article, _index: index + 1 })));
+  renderFilters(articles);
   initReveal(feed);
-}
-
-function indexIsFeatured(article) {
-  return article._featured;
 }
 
 function renderArcade(games) {
@@ -235,29 +251,35 @@ function renderArcade(games) {
   if (!grid) return;
 
   if (!games.length) {
-    grid.innerHTML = '<div class="state"><strong>街机厅正在准备中</strong><p>游戏数据暂时无法加载。</p></div>';
+    grid.innerHTML = `<div class="state"><strong>${escapeHTML(
+      t('arcade.prepTitle'),
+    )}</strong><p>${escapeHTML(t('arcade.prepText'))}</p></div>`;
     return;
   }
 
-  const chosen = [...games].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))).slice(0, 3);
+  const chosen = [...games]
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    .slice(0, 3);
 
   grid.innerHTML = chosen
     .map((game, index) => {
       const cover = safeUrl(game.cover);
-      const label = escapeHTML(game.category || '游戏');
+      const fallbackLabel = escapeHTML(label('gcat', game.category) || 'GAME');
       return `
       <a class="mini-game" href="game.html?slug=${encodeURIComponent(game.id)}" data-reveal>
-        <div class="mini-media ${cover ? '' : 'media--error'}" data-fallback="${label}">
+        <div class="mini-media ${cover ? '' : 'media--error'}" data-fallback="${fallbackLabel}">
           ${
             cover
-              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(game.title)}" loading="lazy" decoding="async" />`
+              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(
+                  pick(game.title),
+                )}" loading="lazy" decoding="async" />`
               : ''
           }
           <span class="mini-index">P${index + 1}</span>
         </div>
         <div class="mini-body">
           <div>
-            <div class="mini-title">${escapeHTML(game.title)}</div>
+            <div class="mini-title">${escapeHTML(pick(game.title))}</div>
             <div class="mini-sub">${escapeHTML(game.subtitle || 'ARCADE')}</div>
           </div>
           <span class="mini-play" aria-hidden="true">▶</span>
@@ -273,6 +295,14 @@ function renderArcade(games) {
   initReveal(grid);
 }
 
+function renderAll() {
+  applySiteSettings(state.site);
+  renderTicker(state.articles, t('ticker.live'));
+  renderSignalPanel(state.articles);
+  renderFeed(state.articles);
+  renderArcade(state.games);
+}
+
 async function main() {
   const [siteResult, articlesResult, gamesResult] = await Promise.allSettled([
     loadSite(),
@@ -280,14 +310,14 @@ async function main() {
     loadGames(),
   ]);
 
-  const site = siteResult.status === 'fulfilled' ? siteResult.value : null;
+  state.site = siteResult.status === 'fulfilled' ? siteResult.value : null;
   let articles = articlesResult.status === 'fulfilled' ? articlesResult.value : [];
   const games = gamesResult.status === 'fulfilled' ? gamesResult.value : [];
 
-  applySiteSettings(site);
-
   if (Array.isArray(articles)) {
-    articles = [...articles].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    articles = [...articles].sort((a, b) =>
+      String(b.date || '').localeCompare(String(a.date || '')),
+    );
     const featuredIndex = Math.max(
       0,
       articles.findIndex((article) => article.featured),
@@ -301,25 +331,28 @@ async function main() {
     articles = [];
   }
 
-  const withIndex = articles.map((article, index) => ({ ...article, _index: index + 1 }));
+  state.articles = articles.map((article, index) => ({ ...article, _index: index + 1 }));
+  state.games = Array.isArray(games) ? games : [];
 
-  renderTicker(withIndex);
-  renderSignalPanel(withIndex);
-  renderFeed(withIndex);
-  renderArcade(Array.isArray(games) ? games : []);
+  renderAll();
+  initReveal();
 
-  if (!articlesResult || articlesResult.status !== 'fulfilled') {
+  if (articlesResult.status !== 'fulfilled') {
     const feed = document.querySelector('[data-feed]');
     const empty = document.querySelector('[data-empty]');
     if (feed) feed.innerHTML = '';
     if (empty) {
       empty.hidden = false;
-      empty.innerHTML =
-        '<strong>情报加载失败</strong><p>请通过本地服务器打开本站（而不是直接双击 HTML 文件），或检查 data/articles.json 是否正常。</p>';
+      empty.innerHTML = `<strong>${escapeHTML(t('feed.errorTitle'))}</strong><p>${escapeHTML(
+        t('feed.errorText'),
+      )}</p>`;
     }
   }
 
-  initReveal();
+  onLocaleChange(() => {
+    applyI18n();
+    renderAll();
+  });
 }
 
 main().catch((error) => {

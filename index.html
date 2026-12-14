@@ -22,32 +22,47 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
 
     <div class="ticker" aria-hidden="true">
       <span class="ticker-label"><i></i>LIVE</span>
       <div class="ticker-viewport">
         <div class="ticker-track" data-ticker>
-          <span class="ticker-item">正在接收信号<span class="ticker-sep">/</span></span>
+          <span class="ticker-item"
+            ><span data-i18n="ticker.live">正在接收信号</span
+            ><span class="ticker-sep">/</span></span
+          >
         </div>
       </div>
       <span class="ticker-clock" data-clock>--:--:--</span>
     </div>
 
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="信号实验室首页">
+      <a class="brand" href="index.html" aria-label="信号实验室首页" data-i18n-aria="brand.home">
         <span class="brand-mark" aria-hidden="true">SL</span>
         <span class="brand-text">
-          <strong>信号实验室</strong>
+          <strong data-site="site_name">信号实验室</strong>
           <em>SIGNAL LAB</em>
         </span>
       </a>
       <nav class="site-nav" id="siteNav" data-nav aria-label="主导航">
-        <a href="index.html" class="is-active"><span>01</span>情报</a>
-        <a href="games.html"><span>02</span>街机厅</a>
-        <a href="admin/" class="nav-admin"><span>03</span>后台</a>
+        <a href="index.html" class="is-active"
+          ><span class="nav-no">01</span><span class="nav-label" data-i18n="nav.feed">情报</span></a
+        >
+        <a href="games.html"
+          ><span class="nav-no">02</span
+          ><span class="nav-label" data-i18n="nav.arcade">街机厅</span></a
+        >
+        <a href="admin/" class="nav-admin"
+          ><span class="nav-no">03</span
+          ><span class="nav-label" data-i18n="nav.admin">后台</span></a
+        >
       </nav>
-      <a class="admin-link" href="admin/">后台 / ADMIN <span>↗</span></a>
+      <div class="lang-switch" data-lang-switch></div>
+      <a class="admin-link" href="admin/"
+        ><span class="admin-label" data-i18n="nav.adminCta">后台 / ADMIN</span
+        ><span class="admin-arrow">↗</span></a
+      >
       <button
         class="menu-toggle"
         type="button"
@@ -55,6 +70,7 @@
         aria-expanded="false"
         aria-controls="siteNav"
         aria-label="打开菜单"
+        data-i18n-aria="a11y.menu"
       >
         <span></span><span></span>
       </button>
@@ -91,8 +107,12 @@
               不追逐噪音，只记录那些会改变产品、工作与创造方式的微小偏移。
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#feed">阅读本期情报 <span class="arrow">↓</span></a>
-              <a class="btn" href="games.html">进入街机厅 <span class="arrow">→</span></a>
+              <a class="btn btn-primary" href="#feed"
+                ><span data-i18n="cta.readIssue">阅读本期情报</span> <span class="arrow">↓</span></a
+              >
+              <a class="btn" href="games.html"
+                ><span data-i18n="cta.enterArcade">进入街机厅</span> <span class="arrow">→</span></a
+              >
             </div>
             <div class="hero-stats" data-stats>
               <div class="hero-stat">
@@ -129,16 +149,18 @@
           <div class="section-head" data-reveal>
             <div>
               <div class="eyebrow">INTELLIGENCE FEED</div>
-              <h2 class="section-title" id="feed-title"><span class="idx">01</span>最新情报</h2>
+              <h2 class="section-title" id="feed-title">
+                <span class="idx">01</span><span data-i18n="feed.title">最新情报</span>
+              </h2>
             </div>
-            <p class="section-aside">
+            <p class="section-aside" data-i18n="feed.aside">
               从模型能力到真实产品，我们只保留那些值得反复阅读的片段。按分类筛选，或直接从头读起。
             </p>
           </div>
 
           <div class="filter-bar">
             <div class="filter-chips" data-filters>
-              <button class="chip is-active" type="button">全部</button>
+              <button class="chip is-active" type="button" data-i18n="filter.all">全部</button>
             </div>
             <div class="chip-count" data-count><b>06</b> / 06 SIGNALS</div>
           </div>
@@ -149,8 +171,8 @@
           </div>
 
           <div class="state" data-empty hidden style="margin-top: 24px">
-            <strong>这里还没有信号</strong>
-            <p>换个分类试试，或者稍后回来看看。</p>
+            <strong data-i18n="feed.emptyTitle">这里还没有信号</strong>
+            <p data-i18n="feed.emptyText">换个分类试试，或者稍后回来看看。</p>
           </div>
         </div>
       </section>
@@ -170,9 +192,13 @@
           <div class="arcade-head" data-reveal>
             <div>
               <div class="eyebrow">SIGNAL ARCADE / 24H OPEN</div>
-              <h2 id="arcade-title">读累了？<em>玩一把。</em></h2>
+              <h2 id="arcade-title">
+                <span data-i18n="arcade.bandTitle">读累了？</span><em data-i18n="arcade.bandEm">玩一把。</em>
+              </h2>
             </div>
-            <a class="btn btn-lime" href="games.html">全部游戏 <span class="arrow">→</span></a>
+            <a class="btn btn-lime" href="games.html"
+              ><span data-i18n="cta.allGames">全部游戏</span> <span class="arrow">→</span></a
+            >
           </div>
 
           <div class="arcade-grid" data-arcade-grid>
@@ -182,7 +208,10 @@
           </div>
 
           <div class="arcade-cta">
-            <p><span data-game-count>04</span> 款游戏 · 无需下载 · 点开即玩</p>
+            <p>
+              <span data-game-count>04</span>
+              <span data-i18n="arcade.bandNote">款游戏 · 无需下载 · 点开即玩</span>
+            </p>
             <a class="btn btn-lime" href="games.html">INSERT COIN <span class="arrow">→</span></a>
           </div>
         </div>
@@ -193,23 +222,23 @@
       <div class="footer-inner">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="index.html" aria-label="信号实验室首页">
+            <a class="brand" href="index.html" aria-label="信号实验室首页" data-i18n-aria="brand.home">
               <span class="brand-mark" aria-hidden="true">SL</span>
               <span class="brand-text">
-                <strong>信号实验室</strong>
+                <strong data-site="site_name">信号实验室</strong>
                 <em>SIGNAL LAB</em>
               </span>
             </a>
             <p data-site="footer_note">独立运营 · 非日更 · 只写值得留下的信号</p>
           </div>
           <div class="footer-col">
-            <h3>Navigate</h3>
-            <a href="index.html">情报</a>
-            <a href="games.html">街机厅</a>
-            <a href="admin/">内容后台</a>
+            <h3 data-i18n="footer.navigate">Navigate</h3>
+            <a href="index.html" data-i18n="nav.feed">情报</a>
+            <a href="games.html" data-i18n="nav.arcade">街机厅</a>
+            <a href="admin/" data-i18n="footer.admin">内容后台</a>
           </div>
           <div class="footer-col">
-            <h3>Connect</h3>
+            <h3 data-i18n="footer.connect">Connect</h3>
             <div data-social>
               <a href="mailto:hello@signallab.ai">Email ↗</a>
             </div>

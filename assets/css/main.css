@@ -347,7 +347,7 @@ ol {
   top: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 28px;
   height: 74px;
@@ -434,7 +434,7 @@ ol {
   transition: background-color 0.2s, color 0.2s;
 }
 
-.site-nav a span {
+.site-nav a .nav-no {
   font-family: var(--mono);
   font-size: 8px;
   color: var(--muted);
@@ -446,7 +446,7 @@ ol {
   color: var(--bg);
 }
 
-.site-nav a:hover span {
+.site-nav a:hover .nav-no {
   color: var(--lime);
 }
 
@@ -490,11 +490,11 @@ ol {
   color: var(--bg);
 }
 
-.admin-link span {
+.admin-link .admin-arrow {
   color: var(--accent);
 }
 
-.admin-link:hover span {
+.admin-link:hover .admin-arrow {
   color: var(--lime);
 }
 
@@ -534,6 +534,99 @@ ol {
 .menu-toggle[aria-expanded="true"] span:last-child {
   bottom: 20px;
   transform: rotate(-45deg);
+}
+
+/* ---------- language switcher ---------- */
+
+.lang-switch {
+  position: relative;
+  justify-self: end;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.lang-toggle:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.lang-globe {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.lang-code {
+  font-weight: 500;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 60;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  box-shadow: 6px 6px 0 var(--line-strong);
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 13px;
+  text-align: left;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.lang-menu button em {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.lang-menu button:hover,
+.lang-menu button.is-active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.lang-menu button:hover em,
+.lang-menu button.is-active em {
+  color: var(--lime);
 }
 
 /* ---------- hero ---------- */
@@ -613,6 +706,12 @@ ol {
 
 .hero h1 .line-accent em {
   font-style: inherit;
+}
+
+/* 非中文语言里，强调词前后需要空格 */
+html:not(:lang(zh)) .hero h1 .line-accent > span,
+html:not(:lang(zh)) .arcade-head h2 > span {
+  margin-right: 0.22em;
 }
 
 .hero-note {
@@ -1986,6 +2085,23 @@ ol {
   padding: 0 var(--gutter);
 }
 
+.body-notice {
+  max-width: 700px;
+  margin: clamp(30px, 4vw, 46px) auto 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--fg-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+.body-notice + .prose {
+  margin-top: 24px;
+}
+
 .prose {
   max-width: 700px;
   margin: clamp(38px, 5vw, 58px) auto 0;
@@ -2359,7 +2475,7 @@ ol {
 
 @media (max-width: 900px) {
   .site-header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     height: 66px;
   }
 
@@ -2389,7 +2505,7 @@ ol {
     font-size: 15px;
   }
 
-  .site-nav a span {
+  .site-nav a .nav-no {
     font-size: 10px;
   }
 

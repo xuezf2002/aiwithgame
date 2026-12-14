@@ -1,4 +1,5 @@
 import { articleHref, escapeHTML, pad2 } from './data.js';
+import { pick } from './i18n.js';
 
 export function initChrome() {
   const toggle = document.querySelector('[data-menu-toggle]');
@@ -37,7 +38,7 @@ export function initChrome() {
   });
 }
 
-export function renderTicker(articles = [], fallback = '信号接收中 · 街机厅已开放') {
+export function renderTicker(articles = [], fallback = '') {
   const track = document.querySelector('[data-ticker]');
   if (!track) return;
 
@@ -50,7 +51,7 @@ export function renderTicker(articles = [], fallback = '信号接收中 · 街�
         (article, index) =>
           `<a class="ticker-item" href="${articleHref(article.id)}"><span class="no">${pad2(
             index + 1,
-          )}</span>${escapeHTML(article.title)}<span class="ticker-sep">/</span></a>`,
+          )}</span>${escapeHTML(pick(article.title))}<span class="ticker-sep">/</span></a>`,
       )
       .join('');
   } else {
@@ -97,4 +98,18 @@ export function setText(selector, value) {
 export function setHTML(selector, value) {
   const node = document.querySelector(selector);
   if (node) node.innerHTML = value;
+}
+
+/** 用 site.json 里的多语言文案填充品牌名、页脚说明等通用文案 */
+export function applySiteMeta(site) {
+  if (!site) return;
+  [
+    ['site_name', pick(site.site_name)],
+    ['footer_note', pick(site.footer_note)],
+  ].forEach(([key, value]) => {
+    if (!value) return;
+    document.querySelectorAll(`[data-site="${key}"]`).forEach((node) => {
+      node.textContent = value;
+    });
+  });
 }

@@ -1,22 +1,136 @@
 {
-  "site_name": "信号实验室",
+  "site_name": {
+    "zh-Hans": "信号实验室",
+    "zh-Hant": "訊號實驗室",
+    "en": "Signal Lab",
+    "ja": "シグナル・ラボ",
+    "ko": "시그널 랩",
+    "es": "Signal Lab",
+    "fr": "Signal Lab",
+    "de": "Signal Lab"
+  },
   "site_name_en": "SIGNAL LAB",
-  "tagline": "追踪 AI 的每一个信号",
-  "description": "一个关于人工智能的独立观察站：模型、产品、芯片与真实世界的交汇处。附设一间随时可以开玩的街机厅。",
+  "tagline": {
+    "zh-Hans": "追踪 AI 的每一个信号",
+    "zh-Hant": "追蹤 AI 的每一個訊號",
+    "en": "Tracking every signal of AI",
+    "ja": "AI のあらゆるシグナルを追う",
+    "ko": "AI의 모든 신호를 추적합니다",
+    "es": "Siguiendo cada señal de la IA",
+    "fr": "Traquer chaque signal de l'IA",
+    "de": "Jedes Signal der KI im Blick"
+  },
+  "description": {
+    "zh-Hans": "一个关于人工智能的独立观察站：模型、产品、芯片与真实世界的交汇处。附设一间随时可以开玩的街机厅。",
+    "zh-Hant": "一個關於人工智慧的獨立觀察站：模型、產品、晶片與真實世界的交會處。附設一間隨時可以開玩的街機廳。",
+    "en": "An independent observation post on artificial intelligence: where models, products, chips and the real world meet. With an arcade you can play any time.",
+    "ja": "人工知能についての独立した観測所。モデル、プロダクト、チップ、そして現実世界の交差点。いつでも遊べるアーケードも併設。",
+    "ko": "인공지능에 대한 독립적인 관측소. 모델, 제품, 칩과 현실이 만나는 지점. 언제든 즐길 수 있는 아케이드도 함께.",
+    "es": "Un observatorio independiente sobre la inteligencia artificial: donde se cruzan modelos, productos, chips y el mundo real. Con un arcade abierto a cualquier hora.",
+    "fr": "Un observatoire indépendant de l'intelligence artificielle : là où modèles, produits, puces et monde réel se rejoignent. Avec une arcade toujours ouverte.",
+    "de": "Ein unabhängiger Beobachtungsposten für künstliche Intelligenz: wo Modelle, Produkte, Chips und die reale Welt aufeinandertreffen. Mit einer Arcade, die immer offen ist."
+  },
   "hero_kicker": "AI INTELLIGENCE · EST. 2026",
-  "hero_line_1": "追踪 AI 的",
-  "hero_line_2": "每一个",
-  "hero_emphasis": "信号",
-  "hero_note": "不追逐噪音，只记录那些会改变产品、工作与创造方式的微小偏移。",
+  "hero_line_1": {
+    "zh-Hans": "追踪 AI 的",
+    "zh-Hant": "追蹤 AI 的",
+    "en": "Tracking",
+    "ja": "AI の",
+    "ko": "AI의",
+    "es": "Sigue cada",
+    "fr": "Traquer",
+    "de": "Jedes"
+  },
+  "hero_line_2": {
+    "zh-Hans": "每一个",
+    "zh-Hant": "每一個",
+    "en": "every",
+    "ja": "あらゆる",
+    "ko": "모든",
+    "es": "señal",
+    "fr": "chaque signal",
+    "de": "Signal"
+  },
+  "hero_emphasis": {
+    "zh-Hans": "信号",
+    "zh-Hant": "訊號",
+    "en": "signal",
+    "ja": "シグナル",
+    "ko": "신호",
+    "es": "de la IA",
+    "fr": "de l'IA",
+    "de": "der KI"
+  },
+  "hero_note": {
+    "zh-Hans": "不追逐噪音，只记录那些会改变产品、工作与创造方式的微小偏移。",
+    "zh-Hant": "不追逐噪音，只記錄那些會改變產品、工作與創造方式的微小偏移。",
+    "en": "We skip the noise and record only the small shifts that change how products, work and creation happen.",
+    "ja": "ノイズは追わず、プロダクト・仕事・創作のあり方を変える小さなズレだけを記録する。",
+    "ko": "소음은 좇지 않고, 제품과 일, 창작의 방식을 바꾸는 작은 변화만 기록합니다.",
+    "es": "No perseguimos el ruido: registramos solo los pequeños desplazamientos que cambian productos, trabajo y creación.",
+    "fr": "Pas de bruit : nous ne notons que les petits décalages qui changent les produits, le travail et la création.",
+    "de": "Kein Lärm: Wir notieren nur die kleinen Verschiebungen, die Produkte, Arbeit und Kreativität verändern."
+  },
   "stats": [
-    { "value": "06", "label": "本期情报" },
-    { "value": "04", "label": "街机游戏" },
-    { "value": "26", "label": "覆盖信号源" }
+    {
+      "value": "06",
+      "label": {
+        "zh-Hans": "本期情报",
+        "zh-Hant": "本期情報",
+        "en": "Stories",
+        "ja": "記事",
+        "ko": "기사",
+        "es": "Artículos",
+        "fr": "Articles",
+        "de": "Beiträge"
+      }
+    },
+    {
+      "value": "04",
+      "label": {
+        "zh-Hans": "街机游戏",
+        "zh-Hant": "街機遊戲",
+        "en": "Arcade games",
+        "ja": "ゲーム",
+        "ko": "게임",
+        "es": "Juegos",
+        "fr": "Jeux",
+        "de": "Spiele"
+      }
+    },
+    {
+      "value": "26",
+      "label": {
+        "zh-Hans": "覆盖信号源",
+        "zh-Hant": "覆蓋訊號源",
+        "en": "Signal sources",
+        "ja": "情報源",
+        "ko": "신호원",
+        "es": "Fuentes",
+        "fr": "Sources",
+        "de": "Quellen"
+      }
+    }
   ],
   "email": "hello@signallab.ai",
-  "footer_note": "独立运营 · 非日更 · 只写值得留下的信号",
+  "footer_note": {
+    "zh-Hans": "独立运营 · 非日更 · 只写值得留下的信号",
+    "zh-Hant": "獨立營運 · 非日更 · 只寫值得留下的訊號",
+    "en": "Independent · not daily · only signals worth keeping",
+    "ja": "個人運営 · 毎日更新ではない · 残す価値のあるシグナルだけ",
+    "ko": "독립 운영 · 매일 갱신 아님 · 남길 가치가 있는 신호만",
+    "es": "Independiente · sin ritmo diario · solo señales que vale la pena guardar",
+    "fr": "Indépendant · pas de rythme quotidien · seulement les signaux qui valent la peine",
+    "de": "Unabhängig · nicht täglich · nur Signale, die es wert sind"
+  },
   "social": [
-    { "label": "GitHub", "url": "https://github.com/" },
-    { "label": "Email", "url": "mailto:hello@signallab.ai" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:hello@signallab.ai"
+    }
   ]
 }

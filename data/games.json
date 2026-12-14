@@ -1,60 +1,300 @@
 {
   "items": [
-{
-    "id": "signal-snake",
-    "title": "信号贪吃蛇",
-    "subtitle": "SIGNAL SNAKE",
-    "description": "经典玩法，霓虹重制。吃掉信号点让链路变长，别撞上自己，也别撞墙。",
-    "category": "街机",
-    "cover": "assets/covers/signal-snake.jpg",
-    "embed": "games/snake/index.html",
-    "controls": "方向键 / WASD 移动 · 空格暂停 · 手机可滑动屏幕",
-    "difficulty": "轻松",
-    "players": "单人",
-    "tags": ["经典", "反应"],
-    "featured": true
-  },
-  {
-    "id": "tile-2048",
-    "title": "数字矩阵 2048",
-    "subtitle": "TILE MATRIX",
-    "description": "滑动合并相同数字，在 4×4 的矩阵里逼近 2048。简单规则，很难停下。",
-    "category": "益智",
-    "cover": "assets/covers/tile-2048.jpg",
-    "embed": "games/2048/index.html",
-    "controls": "方向键 / WASD 滑动 · 手机直接滑动屏幕",
-    "difficulty": "进阶",
-    "players": "单人",
-    "tags": ["策略", "数字"],
-    "featured": true
-  },
-  {
-    "id": "memory-scan",
-    "title": "记忆扫描",
-    "subtitle": "MEMORY SCAN",
-    "description": "翻开数据卡，记住符号位置，用最少的步数配对所有数据对。",
-    "category": "益智",
-    "cover": "assets/covers/memory-scan.jpg",
-    "embed": "games/memory/index.html",
-    "controls": "点击翻牌 · 找出两张相同符号的数据卡",
-    "difficulty": "轻松",
-    "players": "单人",
-    "tags": ["记忆", "专注"],
-    "featured": true
-  },
-  {
-    "id": "reflex-target",
-    "title": "信号捕捉",
-    "subtitle": "REFLEX TARGET",
-    "description": "30 秒内尽可能多地命中随机出现的信号点。越到后面，目标越小、消失越快。",
-    "category": "街机",
-    "cover": "assets/covers/reflex-target.jpg",
-    "embed": "games/reflex/index.html",
-    "controls": "点击 / 触摸出现的信号点 · 30 秒计时",
-    "difficulty": "刺激",
-    "players": "单人",
-    "tags": ["反应", "手速"],
-    "featured": true
-  }
+    {
+      "id": "signal-snake",
+      "title": {
+        "zh-Hans": "信号贪吃蛇",
+        "zh-Hant": "訊號貪吃蛇",
+        "en": "Signal Snake",
+        "ja": "シグナルスネーク",
+        "ko": "시그널 스네이크",
+        "es": "Serpiente de Señal",
+        "fr": "Serpent Signal",
+        "de": "Signal-Schlange"
+      },
+      "subtitle": "SIGNAL SNAKE",
+      "description": {
+        "zh-Hans": "经典玩法，霓虹重制。吃掉信号点让链路变长，别撞上自己，也别撞墙。",
+        "zh-Hant": "經典玩法，霓虹重製。吃掉訊號點讓鏈路變長，別撞上自己，也別撞牆。",
+        "en": "Classic rules, neon remaster. Eat signal dots to grow the link — just don’t hit yourself or the wall.",
+        "ja": "クラシックな遊びをネオンで再構築。信号点を食べてリンクを伸ばそう。自分や壁に当たったら終わり。",
+        "ko": "고전 규칙, 네온 리마스터. 신호점을 먹어 링크를 늘리고, 자기 몸과 벽을 피하세요.",
+        "es": "Reglas clásicas, remaster neón. Come puntos de señal para alargar la cadena sin chocar contigo ni con el muro.",
+        "fr": "Règles classiques, remaster néon. Mangez les points de signal pour allonger la chaîne, sans vous mordre ni toucher le mur.",
+        "de": "Klassische Regeln, Neon-Remaster. Iss Signalpunkte, um die Kette zu verlängern – triff nicht dich selbst oder die Wand."
+      },
+      "category": "arcade",
+      "cover": "assets/covers/signal-snake.jpg",
+      "embed": "games/snake/index.html",
+      "controls": {
+        "zh-Hans": "方向键 / WASD 移动 · 空格暂停 · 手机可滑动屏幕",
+        "zh-Hant": "方向鍵 / WASD 移動 · 空白鍵暫停 · 手機可滑動螢幕",
+        "en": "Arrows / WASD to move · Space to pause · swipe on mobile",
+        "ja": "矢印キー / WASD で移動 · スペースで一時停止 · スマホはスワイプ",
+        "ko": "방향키 / WASD 이동 · 스페이스 일시정지 · 모바일은 스와이프",
+        "es": "Flechas / WASD para mover · Espacio para pausar · desliza en el móvil",
+        "fr": "Flèches / WASD pour bouger · Espace pour pause · glissez sur mobile",
+        "de": "Pfeile / WASD zum Bewegen · Leertaste für Pause · auf dem Handy wischen"
+      },
+      "difficulty": "easy",
+      "players": "single",
+      "tags": {
+        "zh-Hans": [
+          "经典",
+          "反应"
+        ],
+        "zh-Hant": [
+          "經典",
+          "反應"
+        ],
+        "en": [
+          "Classic",
+          "Reflex"
+        ],
+        "ja": [
+          "定番",
+          "反射"
+        ],
+        "ko": [
+          "클래식",
+          "반응"
+        ],
+        "es": [
+          "Clásico",
+          "Reflejos"
+        ],
+        "fr": [
+          "Classique",
+          "Réflexe"
+        ],
+        "de": [
+          "Klassiker",
+          "Reflex"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "tile-2048",
+      "title": {
+        "zh-Hans": "数字矩阵 2048",
+        "zh-Hant": "數字矩陣 2048",
+        "en": "Tile Matrix 2048",
+        "ja": "タイルマトリクス 2048",
+        "ko": "타일 매트릭스 2048",
+        "es": "Matriz de Tiles 2048",
+        "fr": "Matrice de tuiles 2048",
+        "de": "Kachel-Matrix 2048"
+      },
+      "subtitle": "TILE MATRIX",
+      "description": {
+        "zh-Hans": "滑动合并相同数字，在 4×4 的矩阵里逼近 2048。简单规则，很难停下。",
+        "zh-Hant": "滑動合併相同數字，在 4×4 的矩陣裡逼近 2048。簡單規則，很難停下。",
+        "en": "Slide and merge equal numbers to approach 2048 on a 4×4 grid. Simple rules, hard to stop.",
+        "ja": "同じ数字をスライドして結合し、4×4 のマスで 2048 を目指す。単純なルールなのに止められない。",
+        "ko": "같은 숫자를 밀어 합치며 4×4 격자에서 2048에 도전. 규칙은 단순하지만 멈추기 어렵다.",
+        "es": "Desliza y fusiona números iguales para acercarte a 2048 en una cuadrícula 4×4. Reglas simples, difícil parar.",
+        "fr": "Faites glisser et fusionnez les nombres identiques pour approcher 2048 sur une grille 4×4. Règles simples, impossible d’arrêter.",
+        "de": "Gleiche Zahlen verschieben und verschmelzen, um auf einem 4×4-Feld 2048 zu erreichen. Einfache Regeln, schwer aufzuhören."
+      },
+      "category": "puzzle",
+      "cover": "assets/covers/tile-2048.jpg",
+      "embed": "games/2048/index.html",
+      "controls": {
+        "zh-Hans": "方向键 / WASD 滑动 · 手机直接滑动屏幕",
+        "zh-Hant": "方向鍵 / WASD 滑動 · 手機直接滑動螢幕",
+        "en": "Arrows / WASD to slide · swipe directly on mobile",
+        "ja": "矢印キー / WASD でスライド · スマホは直接スワイプ",
+        "ko": "방향키 / WASD 슬라이드 · 모바일은 직접 스와이프",
+        "es": "Flechas / WASD para deslizar · desliza en el móvil",
+        "fr": "Flèches / WASD pour glisser · glissez sur mobile",
+        "de": "Pfeile / WASD zum Schieben · auf dem Handy wischen"
+      },
+      "difficulty": "normal",
+      "players": "single",
+      "tags": {
+        "zh-Hans": [
+          "策略",
+          "数字"
+        ],
+        "zh-Hant": [
+          "策略",
+          "數字"
+        ],
+        "en": [
+          "Strategy",
+          "Numbers"
+        ],
+        "ja": [
+          "戦略",
+          "数字"
+        ],
+        "ko": [
+          "전략",
+          "숫자"
+        ],
+        "es": [
+          "Estrategia",
+          "Números"
+        ],
+        "fr": [
+          "Stratégie",
+          "Nombres"
+        ],
+        "de": [
+          "Strategie",
+          "Zahlen"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "memory-scan",
+      "title": {
+        "zh-Hans": "记忆扫描",
+        "zh-Hant": "記憶掃描",
+        "en": "Memory Scan",
+        "ja": "メモリースキャン",
+        "ko": "메모리 스캔",
+        "es": "Escaneo de Memoria",
+        "fr": "Scan Mémoire",
+        "de": "Speicher-Scan"
+      },
+      "subtitle": "MEMORY SCAN",
+      "description": {
+        "zh-Hans": "翻开数据卡，记住符号位置，用最少的步数配对所有数据对。",
+        "zh-Hant": "翻開資料卡，記住符號位置，用最少的步數配對所有資料對。",
+        "en": "Flip data cards, remember the symbols, and match every pair in as few moves as possible.",
+        "ja": "データカードをめくり、記号の位置を覚えて、最少の手数ですべてのペアを揃える。",
+        "ko": "데이터 카드를 뒤집어 기호 위치를 기억하고, 최소 이동으로 모든 짝을 맞추세요.",
+        "es": "Voltea tarjetas de datos, memoriza los símbolos y empareja todo con los mínimos movimientos.",
+        "fr": "Retournez des cartes de données, mémorisez les symboles et associez toutes les paires en un minimum de coups.",
+        "de": "Datenkarten aufdecken, Symbole merken und alle Paare mit möglichst wenigen Zügen finden."
+      },
+      "category": "puzzle",
+      "cover": "assets/covers/memory-scan.jpg",
+      "embed": "games/memory/index.html",
+      "controls": {
+        "zh-Hans": "点击翻牌 · 找出两张相同符号的数据卡",
+        "zh-Hant": "點擊翻牌 · 找出兩張相同符號的資料卡",
+        "en": "Click to flip · find two data cards with the same symbol",
+        "ja": "クリックでめくる · 同じ記号のデータカードを 2 枚探す",
+        "ko": "클릭해 뒤집기 · 같은 기호의 데이터 카드 두 장 찾기",
+        "es": "Clic para voltear · encuentra dos tarjetas con el mismo símbolo",
+        "fr": "Cliquez pour retourner · trouvez deux cartes au même symbole",
+        "de": "Klicken zum Umdrehen · zwei Datenkarten mit gleichem Symbol finden"
+      },
+      "difficulty": "easy",
+      "players": "single",
+      "tags": {
+        "zh-Hans": [
+          "记忆",
+          "专注"
+        ],
+        "zh-Hant": [
+          "記憶",
+          "專注"
+        ],
+        "en": [
+          "Memory",
+          "Focus"
+        ],
+        "ja": [
+          "記憶",
+          "集中"
+        ],
+        "ko": [
+          "기억",
+          "집중"
+        ],
+        "es": [
+          "Memoria",
+          "Concentración"
+        ],
+        "fr": [
+          "Mémoire",
+          "Concentration"
+        ],
+        "de": [
+          "Gedächtnis",
+          "Fokus"
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "reflex-target",
+      "title": {
+        "zh-Hans": "信号捕捉",
+        "zh-Hant": "訊號捕捉",
+        "en": "Reflex Target",
+        "ja": "リフレックスターゲット",
+        "ko": "리플렉스 타깃",
+        "es": "Objetivo Reflejo",
+        "fr": "Cible Réflexe",
+        "de": "Reflex-Ziel"
+      },
+      "subtitle": "REFLEX TARGET",
+      "description": {
+        "zh-Hans": "30 秒内尽可能多地命中随机出现的信号点。越到后面，目标越小、消失越快。",
+        "zh-Hant": "30 秒內盡可能多地命中隨機出現的訊號點。越到後面，目標越小、消失越快。",
+        "en": "Hit as many random signal dots as you can in 30 seconds. Targets get smaller and vanish faster.",
+        "ja": "30 秒でランダムに現れる信号点をできるだけ多く撃つ。後半は的が小さく、消えるのも速くなる。",
+        "ko": "30초 동안 무작위로 나타나는 신호점을 최대한 많이 맞히세요. 갈수록 작아지고 빨리 사라진다.",
+        "es": "Acierta tantos puntos de señal aleatorios como puedas en 30 segundos. Cada vez son más pequeños y desaparecen antes.",
+        "fr": "Touchez un maximum de points de signal aléatoires en 30 secondes. Ils rétrécissent et disparaissent plus vite.",
+        "de": "Triff in 30 Sekunden so viele zufällige Signalpunkte wie möglich. Ziele werden kleiner und verschwinden schneller."
+      },
+      "category": "arcade",
+      "cover": "assets/covers/reflex-target.jpg",
+      "embed": "games/reflex/index.html",
+      "controls": {
+        "zh-Hans": "点击 / 触摸出现的信号点 · 30 秒计时",
+        "zh-Hant": "點擊 / 觸控出現的訊號點 · 30 秒計時",
+        "en": "Click / tap the signal dots · 30-second timer",
+        "ja": "現れた信号点をクリック / タップ · 30 秒タイマー",
+        "ko": "나타나는 신호점을 클릭 / 터치 · 30초 타이머",
+        "es": "Haz clic / toca los puntos de señal · temporizador de 30 s",
+        "fr": "Cliquez / touchez les points de signal · minuteur de 30 s",
+        "de": "Signalpunkte klicken / antippen · 30-Sekunden-Timer"
+      },
+      "difficulty": "hard",
+      "players": "single",
+      "tags": {
+        "zh-Hans": [
+          "反应",
+          "手速"
+        ],
+        "zh-Hant": [
+          "反應",
+          "手速"
+        ],
+        "en": [
+          "Reflex",
+          "Speed"
+        ],
+        "ja": [
+          "反射",
+          "速さ"
+        ],
+        "ko": [
+          "반응",
+          "순발력"
+        ],
+        "es": [
+          "Reflejos",
+          "Velocidad"
+        ],
+        "fr": [
+          "Réflexe",
+          "Vitesse"
+        ],
+        "de": [
+          "Reflex",
+          "Tempo"
+        ]
+      },
+      "featured": true
+    }
   ]
 }

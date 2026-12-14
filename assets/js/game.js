@@ -1,43 +1,55 @@
 import {
   escapeHTML,
-  formatDate,
   gameHref,
   initImageFallbacks,
   loadArticles,
   loadGames,
+  loadSite,
   resolveEmbed,
   safeUrl,
 } from './data.js';
-import { initChrome, renderTicker } from './ui.js';
+import {
+  applyI18n,
+  initI18n,
+  label,
+  onLocaleChange,
+  pick,
+  t,
+} from './i18n.js';
+import { applySiteMeta, initChrome, renderTicker } from './ui.js';
 
+initI18n();
 initChrome();
 
 const params = new URLSearchParams(window.location.search);
 const slug = params.get('slug');
+const state = { games: [], articles: [], game: null, site: null };
 
 function setText(selector, value) {
-  const node = document.querySelector(selector);
-  if (node) node.textContent = value;
+  document.querySelectorAll(selector).forEach((node) => {
+    node.textContent = value;
+  });
 }
 
 function showError(message) {
   const wrap = document.querySelector('[data-play-wrap]');
   if (!wrap) return;
   wrap.innerHTML = `
-    <a class="back-link" href="games.html">← 返回街机厅</a>
+    <a class="back-link" href="games.html">${escapeHTML(t('game.back'))}</a>
     <div class="state">
-      <strong>没有找到这款游戏</strong>
+      <strong>${escapeHTML(t('game.notFound'))}</strong>
       <p>${escapeHTML(message)}</p>
-      <p><a href="games.html">看看其他游戏 →</a></p>
+      <p><a href="games.html">${escapeHTML(t('game.relatedAll'))} →</a></p>
     </div>`;
 }
 
-function renderRelated(games, current) {
+function renderRelated() {
   const container = document.querySelector('[data-related]');
   const block = document.querySelector('[data-related-block]');
-  if (!container) return;
+  const current = state.game;
+  if (!container || !current) return;
 
-  const related = [...games]
+  const related = [...state.games]
     .filter((game) => game.id !== current.id)
     .sort((a, b) => Number(b.category === current.category) - Number(a.category === current.category))
     .slice(0, 2);
@@ -54,11 +66,11 @@ function renderRelated(games, current) {
         <a class="related-game" href="${gameHref(game.id)}">
           ${
             cover
-              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(game.title)}" loading="lazy" />`
+              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(pick(game.title))}" loading="lazy" />`
               : '<span class="rg-cover" aria-hidden="true"></span>'
           }
           <span>
-            <span class="rg-title">${escapeHTML(game.title)}</span>
+            <span class="rg-title">${escapeHTML(pick(game.title))}</span>
             <span class="rg-sub">${escapeHTML(game.subtitle || 'ARCADE')}</span>
           </span>
           <span class="rg-arrow" aria-hidden="true">→</span>
@@ -70,48 +82,37 @@ function renderRelated(games, current) {
   initImageFallbacks(container);
 }
 
-async function main() {
-  const [gamesResult, articlesResult] = await Promise.allSettled([loadGames(), loadArticles()]);
-  const games = gamesResult.status === 'fulfilled' && Array.isArray(gamesResult.value) ? gamesResult.value : [];
-  const articles =
-    articlesResult.status === 'fulfilled' && Array.isArray(articlesResult.value)
-      ? articlesResult.value
-      : [];
+function renderGame() {
+  const game = state.game;
+  if (!game) return;
 
-  renderTicker(articles, '街机厅已开放 · 随时开玩');
-
-  if (!slug) {
-    showError('缺少游戏标识，请从街机厅列表进入。');
-    return;
-  }
-
-  const game = games.find((item) => item.id === slug);
-  if (!game) {
-    showError('这款游戏可能已经下架，或者链接中的标识不正确。');
-    return;
-  }
-
-  document.title = `${game.title} · 街机厅 | 信号实验室`;
+  document.title = `${pick(game.title)} — SIGNAL LAB ARCADE`;
 
   const description = document.querySelector('meta[name="description"]');
-  if (description && game.description) description.setAttribute('content', game.description);
+  if (description) description.setAttribute('content', pick(game.description) || '');
 
-  setText('[data-game-category]', game.category || '街机');
-  setText('[data-game-title]', game.title);
+  document.querySelectorAll('[data-game-category]').forEach((node) => {
+    node.textContent = label('gcat', game.category);
+  });
+  setText('[data-game-title]', pick(game.title));
   setText('[data-game-subtitle]', game.subtitle || 'ARCADE');
-  setText('[data-game-desc]', game.description || '');
-  setText('[data-game-difficulty]', game.difficulty || '未标注');
-  setText('[data-game-players]', game.players || '单人');
-  setText('[data-game-controls]', game.controls || '按游戏内提示操作');
-  setText('[data-game-date]', formatDate(new Date()));
+  setText('[data-game-desc]', pick(game.description) || '');
+  setText('[data-game-difficulty]', game.difficulty ? label('diff', game.difficulty) : t('game.unrated'));
+  setText('[data-game-players]', game.players ? label('players', game.players) : '—');
+  setText('[data-game-controls]', pick(game.controls) || t('game.defaultControls'));
 
   const tags = document.querySelector('[data-game-tags]');
   if (tags) {
-    tags.innerHTML = (game.tags || [])
+    const list = pick(game.tags);
+    tags.innerHTML = (Array.isArray(list) ? list : [])
       .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
       .join('');
   }
 
+  renderRelated();
+}
+
+function setupPlayer(game) {
   const embed = resolveEmbed(game.embed);
   const iframe = document.querySelector('[data-player]');
   const frame = document.querySelector('[data-player-frame]');
@@ -119,16 +120,21 @@ async function main() {
 
   if (!embed) {
     if (frame) {
-      frame.innerHTML =
-        '<div class="state" style="height:100%;display:grid;place-items:center"><strong>未配置游戏地址</strong><p>请在后台为这款游戏填写 embed 字段。</p></div>';
+      frame.innerHTML = `<div class="state" style="height:100%;display:grid;place-items:center"><strong>${escapeHTML(
+        t('game.noEmbedTitle'),
+      )}</strong><p>${escapeHTML(t('game.noEmbedText'))}</p></div>`;
     }
-  } else if (iframe) {
+    return;
+  }
+
+  if (iframe) {
     iframe.addEventListener('load', () => frame?.classList.add('is-loaded'));
     iframe.src = embed;
-    if (newWindow) {
-      newWindow.href = embed;
-      newWindow.hidden = false;
-    }
+    iframe.title = `${pick(game.title)} · SIGNAL LAB`;
+  }
+  if (newWindow) {
+    newWindow.href = embed;
+    newWindow.hidden = false;
   }
 
   const fullscreen = document.querySelector('[data-fullscreen]');
@@ -149,20 +155,62 @@ async function main() {
     });
 
     document.addEventListener('fullscreenchange', () => {
-      fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+      fullscreen.textContent = document.fullscreenElement ? t('game.exit') : t('game.fullscreen');
     });
   }
 
-  if (reload && iframe && embed) {
+  if (reload && iframe) {
     reload.addEventListener('click', () => {
       iframe.src = embed;
     });
   }
+}
 
-  renderRelated(games, game);
+async function main() {
+  const [gamesResult, articlesResult, siteResult] = await Promise.allSettled([
+    loadGames(),
+    loadArticles(),
+    loadSite(),
+  ]);
+  state.games =
+    gamesResult.status === 'fulfilled' && Array.isArray(gamesResult.value) ? gamesResult.value : [];
+  state.articles =
+    articlesResult.status === 'fulfilled' && Array.isArray(articlesResult.value)
+      ? articlesResult.value
+      : [];
+  state.site = siteResult.status === 'fulfilled' ? siteResult.value : null;
+
+  applySiteMeta(state.site);
+  renderTicker(state.articles, t('ticker.arcade'));
+
+  if (!slug) {
+    showError(t('game.missingSlug'));
+    return;
+  }
+
+  const game = state.games.find((item) => item.id === slug);
+  if (!game) {
+    showError(t('game.gone'));
+    return;
+  }
+
+  state.game = game;
+  renderGame();
+  setupPlayer(game);
+
+  onLocaleChange(() => {
+    applyI18n();
+    applySiteMeta(state.site);
+    renderTicker(state.articles, t('ticker.arcade'));
+    renderGame();
+    const fullscreen = document.querySelector('[data-fullscreen]');
+    if (fullscreen) {
+      fullscreen.textContent = document.fullscreenElement ? t('game.exit') : t('game.fullscreen');
+    }
+  });
 }
 
 main().catch((error) => {
   console.error('[signal-lab] game page failed', error);
-  showError('游戏数据加载失败，请稍后刷新重试。');
+  showError(t('game.loadFailed'));
 });

@@ -6,6 +6,10 @@
 #
 # 文章与游戏都存放在单个 JSON 文件的 items 列表里，
 # 这样新旧两版 Sveltia（含旧浏览器兼容包）都能正常编辑。
+#
+# 多语言：标题 / 摘要 / 正文 / 标签 / 游戏简介等字段都是「语言对象」，
+# 键为 en、zh-Hans、zh-Hant、ja、ko、es、fr、de。
+# 只填简体中文也能正常显示，其他语言会回退到简体中文。
 
 backend:
   name: github
@@ -25,7 +29,7 @@ publish_mode: simple
 collections:
   - name: articles
     label: 情报文章
-    description: 首页与文章详情页展示的 AI 资讯内容
+    description: 首页与文章详情页展示的 AI 资讯内容（支持 8 种语言）
     files:
       - name: articles
         label: 文章列表
@@ -34,7 +38,7 @@ collections:
           - name: items
             label: 文章
             widget: list
-            summary: '{{fields.title}} · {{fields.category}}'
+            summary: '{{fields.id}}'
             fields:
               - name: id
                 label: URL 标识
@@ -43,15 +47,42 @@ collections:
                 pattern:
                   - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
                   - 只能使用小写字母、数字和连字符
-              - { name: title, label: 标题, widget: string }
+              - name: title
+                label: 标题（多语言）
+                widget: object
+                collapsed: true
+                fields: &locales_string
+                  - { name: 'zh-Hans', label: 简体中文, widget: string, required: false }
+                  - { name: 'zh-Hant', label: 繁體中文, widget: string, required: false }
+                  - { name: en, label: English, widget: string, required: false }
+                  - { name: ja, label: 日本語, widget: string, required: false }
+                  - { name: ko, label: 한국어, widget: string, required: false }
+                  - { name: es, label: Español, widget: string, required: false }
+                  - { name: fr, label: Français, widget: string, required: false }
+                  - { name: de, label: Deutsch, widget: string, required: false }
               - name: excerpt
-                label: 摘要
-                widget: text
+                label: 摘要（多语言）
+                widget: object
+                collapsed: true
                 hint: 显示在列表卡片与分享卡片上的 1-2 句话
+                fields: &locales_text
+                  - { name: 'zh-Hans', label: 简体中文, widget: text, required: false }
+                  - { name: 'zh-Hant', label: 繁體中文, widget: text, required: false }
+                  - { name: en, label: English, widget: text, required: false }
+                  - { name: ja, label: 日本語, widget: text, required: false }
+                  - { name: ko, label: 한국어, widget: text, required: false }
+                  - { name: es, label: Español, widget: text, required: false }
+                  - { name: fr, label: Français, widget: text, required: false }
+                  - { name: de, label: Deutsch, widget: text, required: false }
               - name: category
                 label: 分类
                 widget: select
-                options: [模型前沿, 产品观察, 行业动态, 工具实测, 研究解读]
+                options:
+                  - { label: 模型前沿, value: models }
+                  - { label: 产品观察, value: product }
+                  - { label: 行业动态, value: industry }
+                  - { label: 工具实测, value: tools }
+                  - { label: 研究解读, value: research }
               - { name: date, label: 发布日期, widget: datetime, type: date }
               - { name: author, label: 作者, widget: string }
               - { name: read_time, label: 阅读时长, widget: string, required: false, hint: 例如 6 min }
@@ -66,16 +97,37 @@ collections:
                 default: false
                 hint: 开启后会作为首页大图文章展示（建议只开启一篇）
               - name: tags
-                label: 标签
-                widget: list
+                label: 标签（多语言）
+                widget: object
+                collapsed: true
                 required: false
+                fields:
+                  - { name: 'zh-Hans', label: 简体中文, widget: list, required: false }
+                  - { name: 'zh-Hant', label: 繁體中文, widget: list, required: false }
+                  - { name: en, label: English, widget: list, required: false }
+                  - { name: ja, label: 日本語, widget: list, required: false }
+                  - { name: ko, label: 한국어, widget: list, required: false }
+                  - { name: es, label: Español, widget: list, required: false }
+                  - { name: fr, label: Français, widget: list, required: false }
+                  - { name: de, label: Deutsch, widget: list, required: false }
               - name: body
-                label: 正文
-                widget: markdown
+                label: 正文（多语言）
+                widget: object
+                collapsed: true
+                hint: 未填写的语言会回退显示简体中文正文
+                fields:
+                  - { name: 'zh-Hans', label: 简体中文, widget: markdown, required: false }
+                  - { name: 'zh-Hant', label: 繁體中文, widget: markdown, required: false }
+                  - { name: en, label: English, widget: markdown, required: false }
+                  - { name: ja, label: 日本語, widget: markdown, required: false }
+                  - { name: ko, label: 한국어, widget: markdown, required: false }
+                  - { name: es, label: Español, widget: markdown, required: false }
+                  - { name: fr, label: Français, widget: markdown, required: false }
+                  - { name: de, label: Deutsch, widget: markdown, required: false }
 
   - name: games
     label: 街机游戏
-    description: 游戏列表与游戏播放页数据
+    description: 游戏列表与游戏播放页数据（支持 8 种语言）
     files:
       - name: games
         label: 游戏列表
@@ -84,7 +136,7 @@ collections:
           - name: items
             label: 游戏
             widget: list
-            summary: '{{fields.title}} · {{fields.category}}'
+            summary: '{{fields.id}}'
             fields:
               - name: id
                 label: URL 标识
@@ -93,13 +145,25 @@ collections:
                 pattern:
                   - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
                   - 只能使用小写字母、数字和连字符
-              - { name: title, label: 游戏名称, widget: string }
+              - name: title
+                label: 游戏名称（多语言）
+                widget: object
+                collapsed: true
+                fields: *locales_string
               - { name: subtitle, label: 英文副标题, widget: string, required: false }
-              - { name: description, label: 简介, widget: text }
+              - name: description
+                label: 简介（多语言）
+                widget: object
+                collapsed: true
+                fields: *locales_text
               - name: category
                 label: 分类
                 widget: select
-                options: [街机, 益智, 动作, 其他]
+                options:
+                  - { label: 街机, value: arcade }
+                  - { label: 益智, value: puzzle }
+                  - { label: 动作, value: action }
+                  - { label: 其他, value: other }
               - name: cover
                 label: 封面图
                 widget: image
@@ -109,21 +173,41 @@ collections:
                 label: 游戏地址
                 widget: string
                 hint: 站内游戏填相对路径，例如 games/snake/index.html；外链填 https:// 开头的完整地址
-              - { name: controls, label: 操作说明, widget: string, required: false }
+              - name: controls
+                label: 操作说明（多语言）
+                widget: object
+                collapsed: true
+                required: false
+                fields: *locales_string
               - name: difficulty
                 label: 难度
                 widget: select
-                options: [轻松, 进阶, 刺激]
+                options:
+                  - { label: 轻松, value: easy }
+                  - { label: 进阶, value: normal }
+                  - { label: 刺激, value: hard }
                 required: false
               - name: players
                 label: 人数
                 widget: select
-                options: [单人, 双人]
+                options:
+                  - { label: 单人, value: single }
+                  - { label: 双人, value: multi }
                 required: false
               - name: tags
-                label: 标签
-                widget: list
+                label: 标签（多语言）
+                widget: object
+                collapsed: true
                 required: false
+                fields:
+                  - { name: 'zh-Hans', label: 简体中文, widget: list, required: false }
+                  - { name: 'zh-Hant', label: 繁體中文, widget: list, required: false }
+                  - { name: en, label: English, widget: list, required: false }
+                  - { name: ja, label: 日本語, widget: list, required: false }
+                  - { name: ko, label: 한국어, widget: list, required: false }
+                  - { name: es, label: Español, widget: list, required: false }
+                  - { name: fr, label: Français, widget: list, required: false }
+                  - { name: de, label: Deutsch, widget: list, required: false }
               - name: featured
                 label: 首页推荐
                 widget: boolean
@@ -136,23 +220,60 @@ collections:
         label: 站点信息
         file: data/site.json
         fields:
-          - { name: site_name, label: 站点名称, widget: string }
+          - name: site_name
+            label: 站点名称（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_string
           - { name: site_name_en, label: 英文名称, widget: string }
-          - { name: tagline, label: 一句话标语, widget: string }
-          - { name: description, label: 站点描述, widget: text }
+          - name: tagline
+            label: 一句话标语（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_string
+          - name: description
+            label: 站点描述（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_text
           - { name: hero_kicker, label: 首屏眉标, widget: string }
-          - { name: hero_line_1, label: 首屏主标题第一行, widget: string }
-          - { name: hero_line_2, label: 首屏主标题第二行, widget: string }
-          - { name: hero_emphasis, label: 首屏强调词, widget: string, hint: 会以衬线斜体强调显示 }
-          - { name: hero_note, label: 首屏说明, widget: text }
+          - name: hero_line_1
+            label: 首屏主标题第一行（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_string
+          - name: hero_line_2
+            label: 首屏主标题第二行（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_string
+          - name: hero_emphasis
+            label: 首屏强调词（多语言）
+            widget: object
+            collapsed: true
+            hint: 会以衬线斜体强调显示
+            fields: *locales_string
+          - name: hero_note
+            label: 首屏说明（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_text
           - name: stats
             label: 首屏数据
             widget: list
             fields:
               - { name: value, label: 数值, widget: string }
-              - { name: label, label: 说明, widget: string }
+              - name: label
+                label: 说明（多语言）
+                widget: object
+                collapsed: true
+                fields: *locales_string
           - { name: email, label: 联系邮箱, widget: string }
-          - { name: footer_note, label: 页脚说明, widget: string }
+          - name: footer_note
+            label: 页脚说明（多语言）
+            widget: object
+            collapsed: true
+            fields: *locales_string
           - name: social
             label: 社交链接
             widget: list
