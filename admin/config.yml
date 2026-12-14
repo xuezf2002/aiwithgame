@@ -1,19 +1,16 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 #
-# 使用前只需完成两步：
-# 1. 仓库已指向 xuezf2002/aiwithgame，如需更换请修改 backend.repo
-# 2. 将整个站点推送到该仓库的 main 分支，并在 GitHub 仓库
-#    Settings → Pages 中选择「Deploy from a branch」→ main / (root)
+# 仓库已指向 xuezf2002/aiwithgame，如需更换请修改 backend.repo
+# 站点部署在 GitHub Pages：https://xuezf2002.github.io/aiwithgame/
 #
 # 登录方式：
-# - 生产环境：访问 https://你的域名/admin/，使用 GitHub Token 登录
+# - 生产环境：访问 /admin/ ，使用 GitHub Token 登录
 #   （Sveltia 登录页点击 Sign In with Token，按提示生成只读+写入 Contents 权限的令牌）
 # - 本地开发：用本地服务器打开 /admin/，选择「Work with Local Repository」，
 #   直接读写本地文件（需要 Chromium 浏览器与本地 Git 仓库）
 #
-# 访问地址：https://xuezf2002.github.io/aiwithgame/
-# 若之后绑定自定义域名，把 public_folder 从 /aiwithgame/assets/uploads
-# 改成 /assets/uploads
+# 注意：本文件使用标准的 files: 写法，同时兼容新版 Sveltia 与旧版浏览器降级包
+# 若之后绑定自定义域名，把 public_folder 从 /aiwithgame/assets/uploads 改成 /assets/uploads
 
 backend:
   name: github
@@ -33,99 +30,101 @@ publish_mode: simple
 collections:
   - name: articles
     label: 情报文章
-    label_singular: 文章
     description: 首页与文章详情页展示的 AI 资讯内容
-    file: data/articles.json
-    identifier_field: id
-    summary: '{{title}} · {{category}}'
-    fields:
-      - name: id
-        label: URL 标识
-        widget: string
-        hint: 小写英文、数字与连字符，例如 reasoning-models-task-era
-        pattern:
-          - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
-          - 只能使用小写字母、数字和连字符
-      - { name: title, label: 标题, widget: string }
-      - name: excerpt
-        label: 摘要
-        widget: text
-        hint: 显示在列表卡片与分享卡片上的 1-2 句话
-      - name: category
-        label: 分类
-        widget: select
-        options: [模型前沿, 产品观察, 行业动态, 工具实测, 研究解读]
-      - { name: date, label: 发布日期, widget: datetime, type: date }
-      - { name: author, label: 作者, widget: string }
-      - { name: read_time, label: 阅读时长, widget: string, required: false, hint: 例如 6 min }
-      - name: cover
-        label: 封面图
-        widget: image
-        required: false
-        hint: 建议 4:3 或 16:10，可上传或填写图片地址
-      - name: featured
-        label: 首页主推
-        widget: boolean
-        default: false
-        hint: 开启后会作为首页大图文章展示（建议只开启一篇）
-      - name: tags
-        label: 标签
-        widget: list
-        required: false
-      - name: body
-        label: 正文
-        widget: markdown
+    files:
+      - name: articles
+        label: 文章列表
+        file: data/articles.json
+        summary: '{{title}} · {{category}}'
+        fields:
+          - name: id
+            label: URL 标识
+            widget: string
+            hint: 小写英文、数字与连字符，例如 reasoning-models-task-era
+            pattern:
+              - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+              - 只能使用小写字母、数字和连字符
+          - { name: title, label: 标题, widget: string }
+          - name: excerpt
+            label: 摘要
+            widget: text
+            hint: 显示在列表卡片与分享卡片上的 1-2 句话
+          - name: category
+            label: 分类
+            widget: select
+            options: [模型前沿, 产品观察, 行业动态, 工具实测, 研究解读]
+          - { name: date, label: 发布日期, widget: datetime, type: date }
+          - { name: author, label: 作者, widget: string }
+          - { name: read_time, label: 阅读时长, widget: string, required: false, hint: 例如 6 min }
+          - name: cover
+            label: 封面图
+            widget: image
+            required: false
+            hint: 建议 4:3 或 16:10，可上传或填写图片地址
+          - name: featured
+            label: 首页主推
+            widget: boolean
+            default: false
+            hint: 开启后会作为首页大图文章展示（建议只开启一篇）
+          - name: tags
+            label: 标签
+            widget: list
+            required: false
+          - name: body
+            label: 正文
+            widget: markdown
 
   - name: games
     label: 街机游戏
-    label_singular: 游戏
     description: 游戏列表与游戏播放页数据
-    file: data/games.json
-    identifier_field: id
-    summary: '{{title}} · {{category}}'
-    fields:
-      - name: id
-        label: URL 标识
-        widget: string
-        hint: 小写英文、数字与连字符，例如 signal-snake
-        pattern:
-          - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
-          - 只能使用小写字母、数字和连字符
-      - { name: title, label: 游戏名称, widget: string }
-      - { name: subtitle, label: 英文副标题, widget: string, required: false }
-      - { name: description, label: 简介, widget: text }
-      - name: category
-        label: 分类
-        widget: select
-        options: [街机, 益智, 动作, 其他]
-      - name: cover
-        label: 封面图
-        widget: image
-        required: false
-        hint: 建议 4:3
-      - name: embed
-        label: 游戏地址
-        widget: string
-        hint: 站内游戏填相对路径，例如 games/snake/index.html；外链填 https:// 开头的完整地址
-      - { name: controls, label: 操作说明, widget: string, required: false }
-      - name: difficulty
-        label: 难度
-        widget: select
-        options: [轻松, 进阶, 刺激]
-        required: false
-      - name: players
-        label: 人数
-        widget: select
-        options: [单人, 双人]
-        required: false
-      - name: tags
-        label: 标签
-        widget: list
-        required: false
-      - name: featured
-        label: 首页推荐
-        widget: boolean
-        default: false
+    files:
+      - name: games
+        label: 游戏列表
+        file: data/games.json
+        summary: '{{title}} · {{category}}'
+        fields:
+          - name: id
+            label: URL 标识
+            widget: string
+            hint: 小写英文、数字与连字符，例如 signal-snake
+            pattern:
+              - '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+              - 只能使用小写字母、数字和连字符
+          - { name: title, label: 游戏名称, widget: string }
+          - { name: subtitle, label: 英文副标题, widget: string, required: false }
+          - { name: description, label: 简介, widget: text }
+          - name: category
+            label: 分类
+            widget: select
+            options: [街机, 益智, 动作, 其他]
+          - name: cover
+            label: 封面图
+            widget: image
+            required: false
+            hint: 建议 4:3
+          - name: embed
+            label: 游戏地址
+            widget: string
+            hint: 站内游戏填相对路径，例如 games/snake/index.html；外链填 https:// 开头的完整地址
+          - { name: controls, label: 操作说明, widget: string, required: false }
+          - name: difficulty
+            label: 难度
+            widget: select
+            options: [轻松, 进阶, 刺激]
+            required: false
+          - name: players
+            label: 人数
+            widget: select
+            options: [单人, 双人]
+            required: false
+          - name: tags
+            label: 标签
+            widget: list
+            required: false
+          - name: featured
+            label: 首页推荐
+            widget: boolean
+            default: false
 
   - name: settings
     label: 站点设置

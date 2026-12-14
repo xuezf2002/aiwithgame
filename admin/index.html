@@ -34,10 +34,10 @@
     <div id="cms-fallback" class="cms-fallback" hidden>
       <h1>浏览器版本过低，后台无法加载</h1>
       <p>
-        内容后台基于 Sveltia CMS，需要 <strong>Chrome / Edge 112+</strong>（Safari 16.4+、Firefox 113+）。
-        当前浏览器不支持其所需的 JavaScript 正则特性，因此页面空白。
+        内容后台需要 <strong>Chrome 90+ / Edge 90+</strong> 的浏览器内核。
+        当前浏览器版本过旧，缺少页面渲染所需的基础能力。
       </p>
-      <p>升级浏览器后刷新本页即可，网站前台浏览不受影响。</p>
+      <p>升级浏览器（或使用 Windows 自带的 Edge）后刷新本页即可，网站前台浏览不受影响。</p>
       <p>
         <a href="https://www.google.cn/chrome/" target="_blank" rel="noopener">下载 Chrome</a>
         ·
@@ -45,19 +45,33 @@
       </p>
     </div>
     <script>
-      // 检测正则 v 标志支持情况：不支持时给出明确提示，而不是白屏
-      var supportsVFlag = true;
+      // 旧版 Chrome（如 109）不支持正则 v 标志，自动降级到兼容版 CMS
+      var supportsModern = true;
       try {
         new RegExp('(?<x>a)\\k<x>', 'v');
       } catch (error) {
-        supportsVFlag = false;
+        supportsModern = false;
       }
 
-      if (!supportsVFlag) {
+      var supportsLegacy =
+        typeof String.prototype.replaceAll === 'function' &&
+        typeof Array.prototype.flat === 'function' &&
+        typeof structuredClone === 'function';
+
+      // 可用 ?legacy=1 手动强制兼容模式，便于排查
+      var forceLegacy = /[?&]legacy=1/.test(window.location.search);
+      var useModern = supportsModern && !forceLegacy;
+      var src = useModern
+        ? '../assets/vendor/sveltia-cms.js'
+        : supportsLegacy
+          ? '../assets/vendor/sveltia-cms-legacy.js'
+          : '';
+
+      if (!src) {
         document.getElementById('cms-fallback').hidden = false;
       } else {
         var script = document.createElement('script');
-        script.src = '../assets/vendor/sveltia-cms.js';
+        script.src = src;
         document.body.appendChild(script);
       }
     </script>
